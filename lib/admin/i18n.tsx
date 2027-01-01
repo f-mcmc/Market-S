@@ -10,7 +10,7 @@ export const LANGS: { key: Lang; label: string }[] = [
   { key: "en", label: "EN" },
 ];
 
-const KEY = "stroy_admin_lang";
+const KEY = "buildmart_admin_lang";
 
 /** format.ts kabi React'dan tashqari kod ham joriy tilni biladi */
 let current: Lang = "uz";

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { DemoHint } from "@/components/auth/DemoHint";
 import { FormField } from "@/components/auth/FormField";
 import { UserProfile } from "@/types/account";
 import {
@@ -163,6 +164,7 @@ export function ProfileForm({ user }: { user: UserProfile }) {
                 Мы отправили код подтверждения на{" "}
                 <strong className="font-semibold text-neutral-900">{newEmail}</strong>.
               </p>
+              <DemoHint kind="code" />
               <FormField
                 label="Код подтверждения"
                 required
@@ -203,8 +205,7 @@ export function ProfileForm({ user }: { user: UserProfile }) {
         <h2 className="mb-4 text-lg font-semibold text-neutral-900">Личные данные</h2>
         <div className="max-w-md space-y-4 rounded-2xl border border-neutral-200 p-6">
           <p className="text-xs leading-relaxed text-neutral-400">
-            Изменение ФИО, номера телефона и региона пока не поддерживается (hozircha
-            qo&apos;llab-quvvatlanmaydi).
+            Данные берутся из регистрации и последнего заказа, здесь их изменить нельзя.
           </p>
           <FormField label="ФИО" value={user.fullName} disabled readOnly />
           <FormField label="Номер телефона" value={user.phone} disabled readOnly />

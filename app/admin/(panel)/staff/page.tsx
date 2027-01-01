@@ -6,6 +6,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/components/admin/toast";
 import { Confirm, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { MODULES, ROLE_LABEL } from "@/lib/admin/auth";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import { useI18n } from "@/lib/admin/i18n";
 import { PERMISSIONS, ROLES } from "@/lib/admin/rbac";
 import { approveStaff, removeStaff, useStaffList, type StaffAccount } from "@/lib/admin/staffDb";
@@ -29,7 +30,7 @@ export default function StaffPage() {
 
   return (
     <>
-      <PageHeader title="Xodimlar va rollar" sub="Ruxsatlar matritsasi (server ham har so'rovda tekshiradi)" />
+      <PageHeader title="Xodimlar va rollar" sub={DEMO_MODE ? "Demo: xodimlar shu brauzerda saqlanadi, rollar faqat interfeysda cheklanadi" : "Ruxsatlar matritsasi (server ham har so'rovda tekshiradi)"} />
 
       <div className="table-wrap" style={{ marginBottom: 20 }}>
         <div className="table-scroll">

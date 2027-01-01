@@ -1,14 +1,19 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { FolderTree, Package, Receipt, ShoppingCart, Users, Wallet } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ErrorState, Kpi, LoadingRows, PageHeader, StatusBadge } from "@/components/admin/ui";
+import { Button } from "@/components/ui/button";
+import { Confirm, ErrorState, Kpi, LoadingRows, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { fmtDate, money, orderStatus, shortMoney, toNumber } from "@/lib/admin/format";
 import { useI18n } from "@/lib/admin/i18n";
 import { useChartColors } from "@/lib/admin/theme";
-import { getErrorMessage, useGetCategoriesQuery, useGetOrdersQuery, useGetProductsQuery } from "@/lib/store/api";
+import { resetStaff } from "@/lib/admin/staffDb";
+import { resetDb } from "@/lib/demo/db";
+import { DEMO_MODE } from "@/lib/demo/mode";
+import { useAppDispatch } from "@/lib/store/hooks";
+import { baseApi, getErrorMessage, useGetCategoriesQuery, useGetOrdersQuery, useGetProductsQuery } from "@/lib/store/api";
 
 const DAYS = 14;
 /** created_at backenddan "2026-10-02T18:43:26" ko'rinishida keladi — sanani mahalliy kun bilan solishtiramiz */
@@ -17,6 +22,8 @@ const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
 export default function DashboardPage() {
   const { t } = useI18n();
   const c = useChartColors();
+  const dispatch = useAppDispatch();
+  const [resetting, setResetting] = useState(false);
   const orders = useGetOrdersQuery(undefined, { pollingInterval: 30_000, refetchOnMountOrArgChange: true });
   const products = useGetProductsQuery();
   const categories = useGetCategoriesQuery();
@@ -79,7 +86,27 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageHeader title="Dashboard" sub="Do'kon backendidan jonli ma'lumotlar" />
+      <PageHeader title="Dashboard" sub={DEMO_MODE ? "Demo ma'lumotlar: o'ylab topilgan, shu brauzerda saqlanadi" : "Do'kon backendidan jonli ma'lumotlar"}>
+        {DEMO_MODE && (
+          <Button variant="outline" onClick={() => setResetting(true)}>
+            {t("Demoni tiklash")}
+          </Button>
+        )}
+      </PageHeader>
+      {resetting && (
+        <Confirm
+          title="Demoni tiklash"
+          confirmLabel="Tiklash"
+          text="Mahsulotlar, buyurtmalar va xodimlar boshlang'ich holatga qaytadi. O'zgarishlaringiz o'chadi."
+          onClose={() => setResetting(false)}
+          onConfirm={() => {
+            resetDb();
+            resetStaff();
+            dispatch(baseApi.util.resetApiState());
+            setResetting(false);
+          }}
+        />
+      )}
       <div className="grid g-6" style={{ marginBottom: 16 }}>
         <Kpi label="Umumiy tushum" value={loading ? "…" : shortMoney(stats.revenue)} icon={<Wallet size={18} />} />
         <Kpi label="Buyurtmalar" value={loading ? "…" : String(stats.count)} icon={<ShoppingCart size={18} />} />

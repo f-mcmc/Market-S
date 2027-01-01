@@ -6,13 +6,9 @@ import {
   type FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
 import { clearAuthTokens, getAccessToken } from "./token";
+import { demoRequest } from "@/lib/demo/api";
+import { BACKEND_URL, DEMO_MODE } from "@/lib/demo/mode";
 import type { ListResponse } from "@/types/api";
-
-/**
- * Базовый URL backend API: NEXT_PUBLIC_API_URL, иначе тестовый сервер из ТЗ.
- * DRF-роутер живёт под "/api/" (запросы на голый хост отдают 404).
- */
-const BACKEND_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(/\/+$/, "");
 
 /**
  * В браузере ходим на собственный /backend-api (rewrite в next.config.ts): прямой http://-запрос
@@ -43,6 +39,9 @@ const rawBaseQuery = fetchBaseQuery({
  */
 const baseQuery: ApiBaseQuery = async (args, api, extraOptions = {}) => {
   const request = typeof args === "string" ? { url: args } : args;
+  // Backend не настроен — отвечает демо-база (lib/demo).
+  if (DEMO_MODE) return demoRequest(request);
+
   const token = extraOptions.auth ? getAccessToken() : null;
 
   const result = await rawBaseQuery(

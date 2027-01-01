@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { getErrorMessage, getErrorStatus, useAdminLoginMutation, useAdminLogoutMutation, useGetAdminSessionQuery } from "@/lib/store/api";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import type { AdminMode } from "@/types/admin";
 import { PERMISSIONS, type Module, type Role } from "./rbac";
 import { DEMO_SUPER, findStaff, getStaff, onStaffChange } from "./staffDb";
@@ -42,6 +43,8 @@ interface AuthCtx {
   /** Fintechhub API shu foydalanuvchi uchun ishlaydimi (server sozlangan va server sessiyasi bor) */
   fhp: boolean;
   login: (identifier: string, password: string) => Promise<void>;
+  /** Faqat demo rejimda: parolsiz, rolni tanlab kirish. Ma'lumotlar o'ylab topilgan, brauzerda turadi. */
+  loginAsRole: ((role: Role) => void) | null;
   logout: () => Promise<void>;
   can: (m: Module) => boolean;
 }
@@ -54,7 +57,7 @@ export function useAuth(): AuthCtx {
   return ctx;
 }
 
-const KEY = "stroy_admin_user";
+const KEY = "buildmart_admin_user";
 
 function readStoredUser(): User | null {
   try {
@@ -117,6 +120,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     start({ name: acc.name, role: acc.role, staffId: acc.id });
   };
 
+  const loginAsRole = DEMO_MODE && mode === "demo" ? (role: Role) => start({ name: `Demo: ${ROLE_LABEL[role]}`, role }) : null;
+
   const logout = async () => {
     if (user?.server) await serverLogout().unwrap().catch(() => undefined);
     clear();
@@ -135,5 +140,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fhp = mode === "live" && !!session.data?.fhp && !!user?.server;
 
-  return <Ctx.Provider value={{ user, ready, mode, fhp, login, logout, can }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, ready, mode, fhp, login, loginAsRole, logout, can }}>{children}</Ctx.Provider>;
 }

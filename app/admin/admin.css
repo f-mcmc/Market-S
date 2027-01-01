@@ -259,7 +259,7 @@
   .hero-feats li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
   .hero-feats li span { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); display: grid; place-items: center; }
   .hero-foot { color: #8fb0d6; font-size: 12px; }
-  .login-form-wrap { display: grid; place-items: center; padding: 72px 32px 32px; background: var(--bg); }
+  .login-form-wrap { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 72px 32px 32px; background: var(--bg); }
   .login-card { width: 440px; max-width: 100%; background: var(--surface); border-radius: 16px; padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
   .login-card h1 { font-size: 26px; margin-bottom: 4px; }
   .login-sub { color: var(--muted); margin: 0 0 24px; }
@@ -286,7 +286,7 @@
     .topbar .date-input { display: none; }
   }
   @media (max-width: 900px) {
-    .login-page { grid-template-columns: 1fr; } .login-hero { display: none; }
+    .login-page { grid-template-columns: minmax(0, 1fr); } .login-hero { display: none; }
     .login-page {
       background:
         radial-gradient(circle at 15% 10%, rgba(29,111,232,.5) 0, transparent 50%),
@@ -360,4 +360,23 @@
   }
   :root:not([data-theme='dark']) .topbar { background: rgba(255,255,255,.9); }
   @media (min-width: 901px) { :root:not([data-theme='dark']) .login-form-wrap { background: var(--bg); } }
+}
+
+/* Demo rejim: login sahifasida rol tanlab kirish */
+.demo-login {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.demo-login p {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.demo-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

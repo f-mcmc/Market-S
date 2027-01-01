@@ -1,7 +1,8 @@
+import { PRODUCTS } from "@/lib/demo/seed";
 /**
  * Статичный контент главной страницы: баннеры, промо-плитки, популярные категории,
  * бренды и блок «О магазине». Рисунки лежат в public/images/* и повторяют
- * размеры макета stroiopttorg.ru (баннер 1620×506, промо 390×176 и т.д.).
+ * размеры макета (баннер 1620×506, промо 390×176 и т.д.).
  */
 
 export interface HeroSlide {
@@ -51,7 +52,7 @@ export interface PromoTile {
 
 export const promoTiles: PromoTile[] = [
   { title: "Крепёж и метизы", href: "/catalog/stroymaterialy/krepezh-i-metizy", image: "/images/promo/home.png" },
-  { title: "Напольные покрытия", href: "/catalog/stroymaterialy", image: "/images/promo/home2.png" },
+  { title: "Материалы для пола и стен", href: "/catalog/stroymaterialy", image: "/images/promo/home2.png" },
   { title: "Трубы и фитинги", href: "/catalog/santehnika/truby-i-fitingi", image: "/images/promo/home3.png" },
   {
     title: "Лакокрасочные материалы",
@@ -68,15 +69,14 @@ export interface PopularCategory {
   height: number;
 }
 
-/** Как на эталоне — подборка разделов с картинкой товара, а не полный список категорий. */
+/** Разделы верхнего уровня с картинкой товара. */
 export const popularCategories: PopularCategory[] = [
-  { title: "Электроинструмент", href: "/catalog/elektroinstrument", image: "/images/categories/drel.png", width: 76, height: 76 },
-  { title: "Выключатели и розетки", href: "/catalog/elektrika", image: "/images/categories/chiroqY.png", width: 107, height: 90 },
-  { title: "Кирпич и блоки", href: "/catalog/stroymaterialy", image: "/images/categories/gish.png", width: 94, height: 81 },
-  { title: "Обои", href: "/catalog/stroymaterialy", image: "/images/categories/mato.png", width: 119, height: 94 },
-  { title: "Печи для бани", href: "/catalog", image: "/images/categories/pechka.png", width: 76, height: 95 },
-  { title: "Пиломатериалы", href: "/catalog/stroymaterialy", image: "/images/categories/reyka.png", width: 119, height: 90 },
-  { title: "Ванны", href: "/catalog/santehnika", image: "/images/categories/vanna.png", width: 136, height: 90 },
+  { title: "Электроинструмент", href: "/catalog/elektroinstrument", image: "/images/demo/bosch-gsr-180-li.svg", width: 100, height: 100 },
+  { title: "Электрика", href: "/catalog/elektrika", image: "/images/demo/kabel-vvgng-3-25-100.svg", width: 100, height: 100 },
+  { title: "Стройматериалы", href: "/catalog/stroymaterialy", image: "/images/demo/kraska-interernaya-14.svg", width: 100, height: 100 },
+  { title: "Сантехника", href: "/catalog/santehnika", image: "/images/demo/vira-smesitel-kuhnya.svg", width: 100, height: 100 },
+  { title: "Ручной инструмент", href: "/catalog/ruchnoy-instrument", image: "/images/demo/zubr-molotok-500.svg", width: 100, height: 100 },
+  { title: "Сад и огород", href: "/catalog/sad-i-ogorod", image: "/images/demo/makita-elm3720.svg", width: 100, height: 100 },
 ];
 
 export interface BrandLogo {
@@ -97,8 +97,8 @@ export const brandLogos: BrandLogo[] = [
 ];
 
 export const aboutStats = [
-  { value: "17 805,3 м²", label: "торговых и складских помещений" },
-  { value: "50 000+", label: "наименований товара" },
-  { value: "2 500+", label: "постоянных клиентов" },
-  { value: "440", label: "опытных сотрудников" },
+  { value: String(PRODUCTS.length), label: "демо-товаров в каталоге" },
+  { value: "6", label: "разделов и 16 подразделов" },
+  { value: "3", label: "способа доставки" },
+  { value: "5", label: "ролей в админ-панели" },
 ];

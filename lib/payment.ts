@@ -53,6 +53,8 @@ export function placeOrder(input: {
   paymentMethod: PaymentMethod;
   promoCode: string | null;
   user: number | null;
+  /** Только демо-режим: товары, изменённые в админке этого браузера. */
+  demoProducts?: { id: number; name: string; price: string; is_active: boolean }[];
 }) {
   return call<PlacedOrder>("/api/checkout?op=place", input);
 }

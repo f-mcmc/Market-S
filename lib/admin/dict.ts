@@ -181,7 +181,7 @@ export const DICT: Record<string, Entry> = {
   // --- Fintechhub API va server ---
   'Fintechhub-payment Merchant API': E('Fintechhub-payment Merchant API', 'Fintechhub-payment Merchant API'),
   'Fintechhub ulanmagan': E('Fintechhub не подключён', 'Fintechhub is not connected'),
-  "Panel demo rejimida. Serverda ADMIN_USERS va ADMIN_SESSION_SECRET o'rnatilgach, haqiqiy login va Fintechhub API yoqiladi.": E('Панель в демо-режиме. После настройки ADMIN_USERS и ADMIN_SESSION_SECRET на сервере включатся настоящий вход и Fintechhub API.', 'The panel is in demo mode. Once ADMIN_USERS and ADMIN_SESSION_SECRET are set on the server, real sign-in and the Fintechhub API are enabled.'),
+  "Demo rejimda to'lovlar o'chirilgan: bu bo'lim ishlashi uchun to'lov xizmati (Fintechhub) kalitlari va server akkauntlari (ADMIN_USERS) kerak.": E('В демо-режиме платежи отключены: для этого раздела нужны ключи платёжного сервиса (Fintechhub) и серверные аккаунты (ADMIN_USERS).', 'Payments are off in demo mode: this section needs payment provider (Fintechhub) keys and server accounts (ADMIN_USERS).'),
   "Serverda FHP_API_URL, FHP_MERCHANT_USER_ID, FHP_MERCHANT_SECRET_KEY va FHP_SERVICE_ID o'rnatilmagan.": E('На сервере не заданы FHP_API_URL, FHP_MERCHANT_USER_ID, FHP_MERCHANT_SECRET_KEY и FHP_SERVICE_ID.', 'FHP_API_URL, FHP_MERCHANT_USER_ID, FHP_MERCHANT_SECRET_KEY and FHP_SERVICE_ID are not set on the server.'),
   'Ulanish holati': E('Состояние подключения', 'Connection status'),
   'Tekshirish': E('Проверить', 'Check'),
@@ -293,4 +293,13 @@ export const DICT: Record<string, Entry> = {
   'Akkauntni chiqarib yuborish': E('Исключить аккаунт', 'Remove account'),
   "Xodim qayta ro'yxatdan o'tishi kerak bo'ladi.": E('Сотруднику придётся зарегистрироваться заново.', 'The employee will have to register again.'),
   'Mahsulot kontenti': E('Контент товаров', 'Product content'),
+
+  // --- Demo rejim ---
+  'Demo rejim: parolsiz kirish': E('Демо-режим: вход без пароля', 'Demo mode: no password needed'),
+  "Rolni tanlang — har bir rol o'z bo'limlarini ko'radi. O'zgarishlar faqat shu brauzerda saqlanadi.": E('Выберите роль — у каждой свои разделы. Изменения сохраняются только в этом браузере.', 'Pick a role: each one sees its own sections. Changes are saved only in this browser.'),
+  "Demo ma'lumotlar: o'ylab topilgan, shu brauzerda saqlanadi": E('Демо-данные: вымышлены и хранятся в этом браузере', 'Demo data: made up and stored in this browser'),
+  'Demoni tiklash': E('Сбросить демо', 'Reset demo'),
+  'Tiklash': E('Сбросить', 'Reset'),
+  "Mahsulotlar, buyurtmalar va xodimlar boshlang'ich holatga qaytadi. O'zgarishlaringiz o'chadi.": E('Товары, заказы и сотрудники вернутся в исходное состояние. Ваши изменения удалятся.', 'Products, orders and staff return to their initial state. Your changes will be lost.'),
+  'Demo: xodimlar shu brauzerda saqlanadi, rollar faqat interfeysda cheklanadi': E('Демо: сотрудники хранятся в этом браузере, роли ограничивают только интерфейс', 'Demo: staff are stored in this browser, roles limit the interface only'),
 };

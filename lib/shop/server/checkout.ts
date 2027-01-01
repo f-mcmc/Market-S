@@ -2,6 +2,8 @@ import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { HttpError, assertSameOrigin, json, readJson, wrap } from "@/lib/admin/server/http";
 import { availableMethods, deliveryCost, discountAmount } from "@/lib/checkout/pricing";
+import { DEMO_MODE } from "@/lib/demo/mode";
+import type { ApiProduct } from "@/types/api";
 import type { DeliveryMethod, PaymentMethod } from "@/types/order";
 import { ORDER_STATUS, createBackendOrder, listOrders, listProducts, setOrderStatus } from "./backend";
 
@@ -11,9 +13,9 @@ import { ORDER_STATUS, createBackendOrder, listOrders, listProducts, setOrderSta
 
 // ─── Промокоды ────────────────────────────────────────────────────────────────
 
-/** PROMO_CODES="STROY10:10,WANDER5:5" (код:процент). Без переменной — коды по умолчанию. */
+/** PROMO_CODES="BUILD10:10,PAINT15:15,GARDEN5:5" (код:процент). Без переменной — коды по умолчанию. */
 function promoCodes(): Record<string, number> {
-  const raw = process.env.PROMO_CODES ?? "STROY10:10,WANDER5:5";
+  const raw = process.env.PROMO_CODES ?? "BUILD10:10,PAINT15:15,GARDEN5:5";
   const codes: Record<string, number> = {};
   for (const pair of raw.split(",")) {
     const [code, percent] = pair.split(":").map((s) => s.trim());
@@ -90,6 +92,20 @@ function parseItems(v: unknown): { id: string; qty: number }[] {
   });
 }
 
+/**
+ * Только демо: правки товаров из админки лежат в браузере посетителя, сервер их не видит,
+ * поэтому страница присылает изменённые товары вместе с заказом. С настоящим backend
+ * цены всегда берутся из него, а это поле игнорируется.
+ */
+function applyDemoEdits(products: Map<string, ApiProduct>, edits: unknown) {
+  if (!DEMO_MODE || !Array.isArray(edits)) return;
+  for (const edit of edits.slice(0, 100) as Partial<ApiProduct>[]) {
+    const id = String(edit?.id ?? "");
+    const current = products.get(id);
+    products.set(id, { ...current, name: String(edit.name), price: String(edit.price), is_active: edit.is_active !== false } as ApiProduct);
+  }
+}
+
 function newOrderNumber(): string {
   return `${Date.now().toString(36)}${randomBytes(2).toString("hex")}`.toUpperCase();
 }
@@ -118,9 +134,11 @@ export const checkoutPost = wrap(async (req) => {
         throw new HttpError(400, "Этот способ доставки недоступен для выбранной области");
       }
       if (!PAYMENT.includes(payment)) throw new HttpError(400, "Неверный способ оплаты");
+      if (payment === "card" && DEMO_MODE) throw new HttpError(403, "В демо-режиме оплата картой отключена");
       const userId = Number(body.user);
 
       const products = new Map((await listProducts()).map((p) => [String(p.id), p]));
+      applyDemoEdits(products, body.demoProducts);
       const lines = items.map(({ id, qty }) => {
         const product = products.get(id);
         if (!product || product.is_active === false) {

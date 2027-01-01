@@ -14,7 +14,8 @@ import { CustomerInfoForm, isEmail, isUzPhone } from "@/components/checkout/Cust
 import { OrderSummarySidebar, type CartLine } from "@/components/checkout/OrderSummarySidebar";
 import type { ResolvedProduct } from "@/lib/resolveProduct";
 import { useProductsByIds } from "@/hooks/useProductsByIds";
-import { baseApi, getCurrentUserId, isAuthenticated } from "@/lib/store/api";
+import { DEMO_MODE } from "@/lib/demo/mode";
+import { baseApi, getCurrentUserId, isAuthenticated, subscribeAuth, useCreateOrderMutation, useGetProductsQuery } from "@/lib/store/api";
 import { useAppDispatch } from "@/lib/store/hooks";
 import { placeOrder, requestCardToken, type CardTokenInfo } from "@/lib/payment";
 import { readCustomerProfile, saveCustomerProfile } from "@/lib/customerProfile";
@@ -106,6 +107,8 @@ export default function CheckoutPage() {
   const { cart, cartLoading, clearCart } = useShop();
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const [createOrder] = useCreateOrderMutation();
+  const { data: catalog = [] } = useGetProductsQuery(undefined, { skip: !DEMO_MODE });
 
   // Ключуем по отсортированному списку id, а не по cart целиком, чтобы изменение
   // количества не вызывало повторный запрос товаров.
@@ -151,7 +154,7 @@ export default function CheckoutPage() {
   const [deliveryDate, setDeliveryDate] = useState("");
   const [deliverySlot, setDeliverySlot] = useState("");
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(DEMO_MODE ? "cash" : "card");
   const [card, setCard] = useState<CardInput>(emptyCard);
   const [cardToken, setCardToken] = useState<CardTokenInfo | null>(null);
   const [payDialogOpen, setPayDialogOpen] = useState(false);
@@ -172,7 +175,7 @@ export default function CheckoutPage() {
   // (null = ещё не проверили, чтобы не мигать формой входа залогиненному).
   const [authed, setAuthed] = useState<boolean | null>(null);
   useEffect(() => {
-    void Promise.resolve().then(() => {
+    const load = () => {
       setAuthed(isAuthenticated());
       const profile = readCustomerProfile();
       setCustomer((prev) => ({
@@ -190,7 +193,10 @@ export default function CheckoutPage() {
         setCity(saved.city);
         setAddress({ street: saved.street, house: saved.house, apartment: saved.apartment });
       }
-    });
+    };
+    void Promise.resolve().then(load);
+    // Вход выполняется прямо на этой странице — после него показываем форму заказа.
+    return subscribeAuth(load);
   }, []);
 
   const loading = cartLoading || productsLoading || authed === null;
@@ -300,7 +306,21 @@ export default function CheckoutPage() {
           paymentMethod,
           promoCode: appliedPromoCode,
           user: getCurrentUserId(),
+          ...(DEMO_MODE && {
+            demoProducts: catalog
+              .filter((p) => String(p.id) in cart)
+              .map(({ id, name, price, is_active }) => ({ id, name, price, is_active })),
+          }),
         });
+        // Сервер демо-режима ничего не хранит: посчитанный им заказ записываем в базу браузера.
+        if (DEMO_MODE) {
+          await createOrder({
+            number: placed.number,
+            subtotal: placed.subtotal,
+            total: placed.total,
+            user: getCurrentUserId() ?? undefined,
+          }).unwrap();
+        }
         payToken = placed.payToken;
         order = {
           number: placed.number,

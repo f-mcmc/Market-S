@@ -1,8 +1,8 @@
 import { baseApi } from "./baseApi";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import {
   ABOUT_NEWS_LIMIT,
   companyAdvantages,
-  companyCertificates,
   companyHistory,
   companyIntro,
   companyReviews,
@@ -51,7 +51,6 @@ export const contentApi = baseApi.injectEndpoints({
           advantages: companyAdvantages,
           history: companyHistory,
           today: companyToday,
-          certificates: companyCertificates,
           reviews: companyReviews,
         },
       }),
@@ -104,12 +103,15 @@ export const contentApi = baseApi.injectEndpoints({
     /** Форма «У вас есть вопросы?» (/contacts). */
     submitConsultRequest: build.mutation<ConsultRequestResult, ConsultRequestPayload>({
       queryFn: async (body, _api, _extra, baseQuery) => {
+        if (!CONSULT_ENDPOINT && DEMO_MODE) {
+          return { data: { ok: true, message: "Форма заполнена верно. Это демо-магазин, поэтому сообщение никуда не отправлено." } };
+        }
         if (!CONSULT_ENDPOINT) {
           return {
             data: {
               ok: false,
               message:
-                "Форма обратной связи ещё не подключена к серверу. Позвоните нам по телефону 8 (8782) 28-42-72 — мы ответим сразу.",
+                "Форма обратной связи ещё не подключена к серверу. Напишите нам позже.",
             },
           };
         }
@@ -122,6 +124,9 @@ export const contentApi = baseApi.injectEndpoints({
     /** Подписка на рассылку — форма в правой колонке /oplata, /vopros-otvet. */
     subscribeToNewsletter: build.mutation<SubscribeRequestResult, SubscribeRequestPayload>({
       queryFn: async (body, _api, _extra, baseQuery) => {
+        if (!SUBSCRIBE_ENDPOINT && DEMO_MODE) {
+          return { data: { ok: true, message: "Готово. Это демо-магазин: адрес не сохранён, писем не будет." } };
+        }
         if (!SUBSCRIBE_ENDPOINT) {
           return { data: { ok: false, message: "Подписка ещё не подключена к серверу. Попробуйте позже." } };
         }

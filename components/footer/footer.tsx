@@ -1,128 +1,101 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Send, ChevronDown } from "lucide-react";
-import Logo1 from "@/src/svg/logo1.svg";
-import ReadyCodeLogo from "@/src/svg/readycode_logo_3 1.svg";
-import MastercardIcon from "@/src/svg/Group 46.svg";
-import HalvaIcon from "@/src/svg/Group 47.svg";
-import MirLogo from "@/src/svg/Group 48.svg";
-import VisaLogo from "@/src/svg/Group 49.svg";
-import HalvaText from "@/src/svg/Vector.svg";
-import TinkoffLogo from "@/src/svg/Vector1.svg";
+import { ChevronDown, Send } from "lucide-react";
+import { BrandLogo } from "@/components/site/BrandLogo";
+import { BRAND } from "@/lib/brand";
+import { useSubscribeToNewsletterMutation } from "@/lib/store/api";
 import { styles } from "@/styles/index.styles";
 
 const infoLinks = [
-  ["О компании", "/about"],
-  ["Оплата", "/payment"],
-  ["Доставка", "/delivery"],
+  ["О магазине", "/about"],
+  ["Оплата", "/oplata"],
+  ["Доставка", "/dostavka"],
   ["Возврат", "/return"],
   ["Отзывы", "/reviews"],
 ];
 
 const infoLinksSecond = [
-  ["Вопрос-ответ", "/faq"],
-  ["Новости", "/news"],
+  ["Вопрос-ответ", "/vopros-otvet"],
+  ["Новости", "/novosti"],
   ["Контакты", "/contacts"],
   ["Вход \\ Регистрация", "/my-account"],
-  ["Все акции", "/promotions"],
+  ["Все акции", "/stocks"],
+];
+
+const catalogLinks = [
+  ["Электроинструмент", "/catalog/elektroinstrument"],
+  ["Ручной инструмент", "/catalog/ruchnoy-instrument"],
+  ["Стройматериалы", "/catalog/stroymaterialy"],
+  ["Сантехника", "/catalog/santehnika"],
+  ["Электрика", "/catalog/elektrika"],
+  ["Сад и огород", "/catalog/sad-i-ogorod"],
 ];
 
 // Каталог в 3 колонки (desktop)
-const catalogColumnsDesktop = [
-  [
-    ["Общестроительные материалы", "/catalog/materials"],
-    ["Все для сауны и бани", "/catalog/sauna"],
-    ["Инструмент", "/catalog/tools"],
-    ["Отделочные материалы", "/catalog/finishing"],
-    ["Товары для дома, сада и огорода", "/catalog/home-garden"],
-  ],
-  [
-    ["Электротовары", "/catalog/electrical"],
-    ["Сантехника", "/catalog/plumbing"],
-    ["Столярные изделия", "/catalog/carpentry"],
-    ["Спецодежда и средства индивидуальной пожарной защиты", "/catalog/safety"],
-  ],
-  [
-    ["Водо-газоснабжение, отопление, вентиляция", "/catalog/utilities"],
-    ["Метизные, такелажные и скобяные изделия", "/catalog/hardware"],
-  ],
-];
+const catalogColumnsDesktop = [catalogLinks.slice(0, 2), catalogLinks.slice(2, 4), catalogLinks.slice(4)];
 
-// Каталог в 2 колонки (tablet и аккордеон на мобильном)
-const catalogColumnsTwo = [
-  [
-    ["Общестроительные материалы", "/catalog/materials"],
-    ["Все для сауны и бани", "/catalog/sauna"],
-    ["Инструмент", "/catalog/tools"],
-    ["Отделочные материалы", "/catalog/finishing"],
-    ["Товары для дома, сада и огорода", "/catalog/home-garden"],
-  ],
-  [
-    ["Электротовары", "/catalog/electrical"],
-    ["Сантехника", "/catalog/plumbing"],
-    ["Столярные изделия", "/catalog/carpentry"],
-    ["Спецодежда и средства индивидуальной пожарной защиты", "/catalog/safety"],
-    ["Водо-газоснабжение, отопление, вентиляция", "/catalog/utilities"],
-    ["Метизные, такелажные и скобяные изделия", "/catalog/hardware"],
-  ],
-];
+/** Вместо реквизитов: магазин вымышленный. */
+function DemoNotice() {
+  return (
+    <p>
+      © 2026 {BRAND.name}. Демонстрационный проект: товары и цены условные, заказы не выполняются, оплата не
+      принимается.
+    </p>
+  );
+}
 
 function Logo() {
   return (
     <Link href="/" className="flex items-center">
-      <Image src={Logo1} alt="СТРОЙОПТТОРГ" className="h-9 w-auto" priority />
+      <BrandLogo />
     </Link>
   );
 }
 
-function PaymentRow() {
-  return (
-    <div className="flex flex-wrap items-center gap-4 opacity-40">
-      <Image src={VisaLogo} alt="Visa" className="h-4 w-auto" />
-      <Image src={MastercardIcon} alt="Mastercard" className="h-5 w-auto" />
-      <Image src={MirLogo} alt="МИР" className="h-4 w-auto" />
-      <span className="flex items-center gap-1">
-        <Image src={HalvaIcon} alt="" className="h-4 w-4" />
-        <Image src={HalvaText} alt="Халва" className="h-3 w-auto" />
-      </span>
-      <Image src={TinkoffLogo} alt="Тинькофф" className="h-3 w-auto" />
-    </div>
-  );
-}
+function SubscribeForm() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState<string | null>(null);
+  const [subscribe, { isLoading }] = useSubscribeToNewsletterMutation();
 
-function SubscribeForm({ wide = false }) {
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    const result = await subscribe({ email: email.trim() });
+    setMessage(result.data?.message ?? "Не удалось оформить подписку. Попробуйте ещё раз.");
+    if (result.data?.ok) setEmail("");
+  }
+
   return (
-    <form
-      className={`flex items-center overflow-hidden rounded border border-neutral-300 bg-white ${
-        wide ? "w-full" : ""
-      }`}
-    >
-      <input
-        type="email"
-        placeholder="Ваш email"
-        className="w-full min-w-0 bg-transparent px-4 py-2.5 text-sm placeholder:text-neutral-400 focus:outline-none"
-      />
-      <button
-        type="submit"
-        aria-label="Подписаться"
-        className="flex shrink-0 items-center justify-center bg-blue-600 px-4 py-2.5 text-white transition-colors hover:bg-blue-700"
+    <div className="w-full sm:min-w-72">
+      <form
+        onSubmit={handleSubmit}
+        className="flex w-full items-center overflow-hidden rounded border border-neutral-300 bg-white"
       >
-        <Send size={16} />
-      </button>
-    </form>
-  );
-}
-
-function ReadyCodeBadge() {
-  return (
-    <Image
-      src={ReadyCodeLogo}
-      alt="Разработка сайта READYCODE.RU"
-      className="h-[22px] w-auto"
-    />
+        <input
+          type="email"
+          required
+          aria-label="Email для рассылки"
+          placeholder="Ваш email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="w-full min-w-0 bg-transparent px-4 py-2.5 text-sm placeholder:text-neutral-400 focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Подписаться"
+          disabled={isLoading}
+          className="flex shrink-0 items-center justify-center bg-blue-600 px-4 py-2.5 text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+        >
+          <Send size={16} />
+        </button>
+      </form>
+      {message && (
+        <p role="status" className="mt-2 text-xs text-neutral-600">
+          {message}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -162,22 +135,22 @@ export default function Footer() {
           <Logo />
           <div className="text-right text-xs text-neutral-600">
             <div>Email:</div>
-            <a href="mailto:info@stroiopttorg.ru" className="text-blue-600 hover:underline">
-              info@stroiopttorg.ru
+            <a href={`mailto:${BRAND.email}`} className="text-blue-600 hover:underline">
+              {BRAND.email}
             </a>
           </div>
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-3">
           <div className="text-xs text-neutral-600">
-            <a href="tel:88004440065" className="block text-base font-semibold text-neutral-900">
-              8 800 444 00 65
+            <a href={`tel:${BRAND.phone.tel}`} className="block text-base font-semibold text-neutral-900">
+              {BRAND.phone.label}
             </a>
-            <div>Ежедневно, с 8:00 до 18:00</div>
+            <div>{BRAND.hours}</div>
           </div>
-          <button className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-500 hover:text-white">
-            ЗАКАЗАТЬ ЗВОНОК
-          </button>
+          <Link href="/contacts#consult" className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-500 hover:text-white">
+              НАПИСАТЬ НАМ
+            </Link>
         </div>
 
         <div className="mt-4 border-t border-neutral-200">
@@ -193,7 +166,7 @@ export default function Footer() {
 
           <AccordionSection title="Каталог">
             <div className="grid grid-cols-1 gap-y-2">
-              {catalogColumnsTwo.flat().map(([label, href]) => (
+              {catalogLinks.map(([label, href]) => (
                 <Link key={href} href={href} className="text-neutral-600 hover:text-blue-600">
                   {label}
                 </Link>
@@ -202,28 +175,18 @@ export default function Footer() {
           </AccordionSection>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <PaymentRow />
-        </div>
-
         <p className="mt-6 text-sm font-medium text-neutral-900">
           Подпишитесь на рассылку и будьте в курсе!
         </p>
         <div className="mt-3">
-          <SubscribeForm wide />
+          <SubscribeForm />
         </div>
 
         <div className="mt-6 border-t border-neutral-200 pt-4 text-xs text-neutral-500">
-          <p>
-            © 2003-2023 Интернет-магазин ООО «Стройопттрог» р/с 40702810360000102415 в
-            Ставропольское отделение №5230 ПАО Сбербанк, БИК 040702615
-          </p>
+          <DemoNotice />
           <Link href="/privacy-policy" className="mt-2 inline-block hover:text-blue-600 hover:underline">
             Политика конфиденциальности
           </Link>
-          <div className="mt-4">
-            <ReadyCodeBadge />
-          </div>
         </div>
       </div>
 
@@ -234,19 +197,19 @@ export default function Footer() {
           <Logo />
           <div className="text-xs text-neutral-600">
             <div>Email:</div>
-            <a href="mailto:info@stroiopttorg.ru" className="text-blue-600 hover:underline">
-              info@stroiopttorg.ru
+            <a href={`mailto:${BRAND.email}`} className="text-blue-600 hover:underline">
+              {BRAND.email}
             </a>
           </div>
           <div className="text-xs text-neutral-600">
-            <a href="tel:88004440065" className="block text-base font-semibold text-neutral-900">
-              8 800 444 00 65
+            <a href={`tel:${BRAND.phone.tel}`} className="block text-base font-semibold text-neutral-900">
+              {BRAND.phone.label}
             </a>
-            <div>Ежедневно, с 8:00 до 18:00</div>
+            <div>{BRAND.hours}</div>
           </div>
-          <button className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-500 hover:text-white">
-            ЗАКАЗАТЬ ЗВОНОК
-          </button>
+          <Link href="/contacts#consult" className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-500 hover:text-white">
+              НАПИСАТЬ НАМ
+            </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-8 px-4 py-8">
@@ -264,7 +227,7 @@ export default function Footer() {
           <div>
             <h3 className="mb-3 text-sm font-semibold text-neutral-900">Каталог</h3>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
-              {catalogColumnsTwo.flat().map(([label, href]) => (
+              {catalogLinks.map(([label, href]) => (
                 <Link key={href} href={href} className="text-neutral-600 hover:text-blue-600">
                   {label}
                 </Link>
@@ -273,29 +236,23 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 border-t border-neutral-200 px-4 py-6">
-          <PaymentRow />
-        </div>
-
         <div className="border-t border-neutral-200 px-4 py-6">
           <p className="mb-3 text-sm font-medium text-neutral-900">
             Подпишитесь на рассылку и будьте в курсе!
           </p>
           <div className="max-w-md">
-            <SubscribeForm wide />
+            <SubscribeForm />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 px-4 py-4 text-xs text-neutral-500">
           <div>
-            <p>© 2003-2023 Интернет-магазин ООО «Стройопттрог» р/с 40702810360000102415</p>
-            <p>в Ставропольском отделении №5230 ПАО Сбербанк, БИК 040702615</p>
+            <DemoNotice />
           </div>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-blue-600 hover:underline">
               Политика конфиденциальности
             </Link>
-            <ReadyCodeBadge />
           </div>
         </div>
       </div>
@@ -305,31 +262,26 @@ export default function Footer() {
         <div className={`${styles.container} flex flex-wrap items-center justify-between gap-6 border-b border-neutral-200 py-6`}>
           <Logo />
 
-          <div className="text-xs text-neutral-600">ООО «Стройопттрог»</div>
-
-          <div className="text-xs text-neutral-600">
-            <div>ИНН: 0901051787</div>
-            <div>КПП 090101001</div>
-          </div>
+          <div className="text-xs text-neutral-600">{BRAND.tagline}</div>
 
           <div className="text-xs text-neutral-600">
             <div>Email:</div>
-            <a href="mailto:info@stroiopttorg.ru" className="text-blue-600 hover:underline">
-              info@stroiopttorg.ru
+            <a href={`mailto:${BRAND.email}`} className="text-blue-600 hover:underline">
+              {BRAND.email}
             </a>
           </div>
 
           <div className="text-xs text-neutral-600">
-            <a href="tel:88004440065" className="text-base font-semibold text-neutral-900">
-              8 800 444 00 65
+            <a href={`tel:${BRAND.phone.tel}`} className="text-base font-semibold text-neutral-900">
+              {BRAND.phone.label}
             </a>
-            <div>Ежедневно, с 8:00 до 18:00</div>
+            <div>{BRAND.hours}</div>
           </div>
 
 
-          <button className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 transition-colors hover:bg-red-500 hover:text-white">
-            ЗАКАЗАТЬ ЗВОНОК
-          </button>
+          <Link href="/contacts#consult" className="whitespace-nowrap rounded border border-red-500 px-3 py-2 text-xs font-medium text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+              НАПИСАТЬ НАМ
+            </Link>
         </div>
 
         <div className={`${styles.container} grid grid-cols-6 gap-8 py-8`}>
@@ -400,16 +352,12 @@ export default function Footer() {
         </div>
 
         <div className={`${styles.container} flex flex-wrap items-center justify-between gap-6 border-t border-neutral-200 py-6`}>
-          <div className="flex items-center gap-4">
-            <span className="text-xs leading-tight text-neutral-500">
-              Мы принимаем
-              <br />к оплате
-            </span>
-            <PaymentRow />
-          </div>
+          <p className="text-sm text-neutral-600">
+            Попробуйте промокод <strong className="text-neutral-900">BUILD10</strong> при оформлении заказа
+          </p>
 
           <div className="flex items-center gap-4">
-            <span className="text-sm font-medium leading-tight text-neutral-900">
+            <span className="shrink-0 text-sm font-medium leading-tight text-neutral-900">
               Подпишитесь на рассылку
               <br />и будьте в курсе!
             </span>
@@ -419,14 +367,12 @@ export default function Footer() {
 
         <div className={`${styles.container} flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 py-4 text-xs text-neutral-500`}>
           <div>
-            <p>© 2003-2023 Интернет-магазин ООО «Стройопттрог» р/с 40702810360000102415</p>
-            <p>в Ставропольском отделении №5230 ПАО Сбербанк, БИК 040702615</p>
+            <DemoNotice />
           </div>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-blue-600 hover:underline">
               Политика конфиденциальности
             </Link>
-            <ReadyCodeBadge />
           </div>
         </div>
       </div>

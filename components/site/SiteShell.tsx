@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Header from "@/components/navbar/navbar";
 import Footer from "@/components/footer/footer";
 import ContactWidget from "@/components/site/ContactWidget";
+import { DemoBar } from "@/components/site/DemoBar";
 import { ShopProvider } from "@/context/ShopContext";
 import "@/app/globals.css";
 
@@ -16,6 +17,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <ShopProvider>
       <div className="flex min-h-screen flex-col antialiased">
+        <DemoBar />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

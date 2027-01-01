@@ -12,9 +12,12 @@ function ReviewCard({ review }: { review: CompanyReview }) {
     <div className={styles.reviewCard}>
       <div className={styles.reviewHeader}>
         <div className={styles.reviewerInfo}>
-          <figure className={styles.reviewerAvatar}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={review.avatar} alt="" aria-hidden="true" loading="lazy" />
+          <figure
+            className={styles.reviewerAvatar}
+            style={{ display: "grid", placeItems: "center", background: "#dbeafe", color: "#1d4ed8", fontWeight: 700 }}
+            aria-hidden="true"
+          >
+            {review.author[0]}
           </figure>
           <div className={styles.reviewerDetails}>
             <p className={styles.reviewerName}>{review.author}</p>

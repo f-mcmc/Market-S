@@ -8,7 +8,7 @@ import { useCategoryTree } from "@/hooks/useCategoryTree";
 import type { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 
 /**
- * Кнопка «Каталог» как на stroiopttorg.ru: не ссылка, а переключатель выпадающего
+ * Кнопка «Каталог» как на исходном макете: не ссылка, а переключатель выпадающего
  * мега-меню. В открытом состоянии кнопка темнеет, а «бургер» меняется на крестик.
  */
 export function CatalogButton({

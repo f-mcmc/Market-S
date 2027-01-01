@@ -43,7 +43,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <p className="mt-2 text-sm text-gray-500">
           {query
             ? `Найдено товаров: ${visibleApiProducts.length}`
-            : "Sifatli qurilish materiallari va jihozlarining keng tanlovi."}
+            : "Инструмент, материалы и всё для ремонта."}
         </p>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import type { Role } from "./rbac";
 
 /**
@@ -18,9 +19,9 @@ export interface StaffAccount {
   createdAt: string;
 }
 
-const ACC = "stroy_admin_staff";
-const SMS = "stroy_admin_sms_outbox";
-const EVENT = "stroy-db";
+const ACC = "buildmart_admin_staff";
+const SMS = "buildmart_admin_sms_outbox";
+const EVENT = "buildmart-db";
 
 /**
  * Demo Super admin — faqat server sozlanmagan, `next dev` da va login/parol
@@ -51,7 +52,37 @@ function write(key: string, v: unknown) {
   window.dispatchEvent(new Event(EVENT)); // shu tabdagi tinglovchilar uchun
 }
 
-export const listStaff = () => read<StaffAccount>(ACC);
+/** Демо-режим: bo'limni ko'rsatish uchun bir nechta o'ylab topilgan xodim. Paroli tasodifiy — kirib bo'lmaydi. */
+function seedDemoStaff() {
+  const rows: [string, StaffAccount["role"], StaffStatus, number][] = [
+    ["Aziza Karimova", "MANAGER", "ACTIVE", 40],
+    ["Bekzod Rahimov", "WAREHOUSE", "ACTIVE", 25],
+    ["Dilnoza Yusupova", "ACCOUNTANT", "ACTIVE", 12],
+    ["Jasur Aliyev", "CONTENT", "PENDING", 1],
+  ];
+  const staff = rows.map(
+    ([name, role, status, daysAgo], i): StaffAccount => ({
+      id: `demo-${i + 1}`,
+      name,
+      phone: `+99800000001${i}`,
+      password: crypto.randomUUID(),
+      role,
+      status,
+      createdAt: new Date(Date.now() - daysAgo * 86_400_000).toISOString(),
+    }),
+  );
+  localStorage.setItem(ACC, JSON.stringify(staff));
+}
+
+export function listStaff(): StaffAccount[] {
+  if (DEMO_MODE && localStorage.getItem(ACC) === null) seedDemoStaff();
+  return read<StaffAccount>(ACC);
+}
+
+export function resetStaff() {
+  localStorage.removeItem(ACC);
+  window.dispatchEvent(new Event(EVENT));
+}
 export const findStaff = (phone: string) => listStaff().find((a) => a.phone === normPhone(phone));
 export const getStaff = (id: string) => listStaff().find((a) => a.id === id);
 

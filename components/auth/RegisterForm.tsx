@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormField } from "./FormField";
+import { DemoHint } from "./DemoHint";
 import { PasswordField } from "./PasswordField";
 import {
   useRegisterMutation,
@@ -120,6 +121,7 @@ export function RegisterForm() {
           Мы отправили код подтверждения на <strong className="font-semibold text-neutral-900">{fields.email}</strong>.
           Введите его ниже, чтобы завершить регистрацию.
         </p>
+        <DemoHint kind="code" />
 
         {otpError && (
           <div className="rounded-lg border border-dashed border-red-300 bg-red-50 p-3 text-sm text-red-600">
@@ -163,6 +165,7 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      <DemoHint kind="login" />
       {submitted && errors.length > 0 && (
         <div className="space-y-1 rounded-lg border border-dashed border-red-300 bg-red-50 p-4 text-sm text-red-600">
           {errors.map((error) => (

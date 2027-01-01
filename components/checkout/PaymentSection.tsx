@@ -1,6 +1,7 @@
 "use client";
 
 import { PaymentMethod } from "@/types/order";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import { CardFields, type CardInput } from "./CardFields";
 
 const paymentOptions: { id: PaymentMethod; label: string; terms?: string }[] = [
@@ -25,17 +26,19 @@ export function PaymentSection({ value, onChange, card, onCardChange, submitted,
         {paymentOptions.map((option) => (
           <label
             key={option.id}
-            className="flex cursor-pointer items-center gap-3 text-sm text-neutral-700"
+            className="flex cursor-pointer items-center gap-3 text-sm text-neutral-700 has-disabled:cursor-not-allowed has-disabled:text-neutral-400"
           >
             <input
               type="radio"
               name="payment-method"
               checked={value === option.id}
+              disabled={DEMO_MODE && option.id === "card"}
               onChange={() => onChange(option.id)}
               className="size-4 accent-blue-600"
             />
             <span>
               {option.label}
+              {DEMO_MODE && option.id === "card" && " — отключено в демо-режиме"}
               {option.terms && (
                 <>
                   {" "}

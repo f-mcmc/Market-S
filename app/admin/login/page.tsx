@@ -25,6 +25,7 @@ import { Label } from "@/components/ui/label";
 import { LangSwitch, ThemeToggle } from "@/components/admin/Prefs";
 import { ROLE_LABEL, useAuth } from "@/lib/admin/auth";
 import { useI18n } from "@/lib/admin/i18n";
+import { ROLES as ALL_ROLES } from "@/lib/admin/rbac";
 import { registerStaff, type StaffAccount } from "@/lib/admin/staffDb";
 import { sanitizePhone } from "@/lib/input";
 
@@ -38,7 +39,7 @@ const ROLES: { key: StaffAccount["role"]; desc: string; icon: typeof Briefcase }
 const INPUT = "h-auto bg-card py-3 pl-10";
 
 export default function AdminLoginPage() {
-  const { user, ready, login } = useAuth();
+  const { user, ready, login, loginAsRole } = useAuth();
   const { t } = useI18n();
   const router = useRouter();
   const [id, setId] = useState("");
@@ -94,7 +95,7 @@ export default function AdminLoginPage() {
 
       <section className="login-hero">
         <div className="brand">
-          <span className="logo">S</span>Stroyopttorg
+          <span className="logo">B</span>BuildMart
         </div>
         <div className="hero-body">
           <h2>{t("Qurilish mollari do'konini bitta joydan boshqaring")}</h2>
@@ -120,14 +121,27 @@ export default function AdminLoginPage() {
             </li>
           </ul>
         </div>
-        <div className="hero-foot">© Stroyopttorg Admin</div>
+        <div className="hero-foot">© BuildMart Admin</div>
       </section>
 
       <section className="login-form-wrap">
         <div className="login-mobile-brand">
-          <span className="logo">S</span>Stroyopttorg
+          <span className="logo">B</span>BuildMart
         </div>
         <form className="login-card" onSubmit={submit}>
+          {loginAsRole && mode === "login" && (
+            <div className="demo-login">
+              <b>{t("Demo rejim: parolsiz kirish")}</b>
+              <p>{t("Rolni tanlang — har bir rol o'z bo'limlarini ko'radi. O'zgarishlar faqat shu brauzerda saqlanadi.")}</p>
+              <div className="demo-roles">
+                {ALL_ROLES.map((r) => (
+                  <Button type="button" key={r} variant={r === "SUPER_ADMIN" ? "default" : "outline"} onClick={() => loginAsRole(r)}>
+                    {t(ROLE_LABEL[r])}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
           {sent ? (
             <div style={{ textAlign: "center" }}>
               <CheckCircle2 size={48} style={{ color: "var(--green)", margin: "0 auto 12px" }} />

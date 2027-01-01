@@ -56,7 +56,7 @@ export default async function HomePage() {
 
   return (
     // Тот же контейнер, что у навбара и футера (styles.container), — чтобы края
-    // контента совпадали с шапкой. Порядок блоков — как на stroiopttorg.ru.
+    // контента совпадали с шапкой. Порядок блоков — как на исходном макете.
     <main className={`${styles.container} min-w-0 py-6`}>
       <HeroCarousel />
 

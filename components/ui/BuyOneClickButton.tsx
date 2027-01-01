@@ -26,8 +26,8 @@ export default function BuyOneClickButton({ product, disabled }: BuyOneClickButt
   // Postman нет отдельного эндпоинта "быстрый заказ в 1 клик", который принимал бы
   // имя/email/телефон одного товара, а придумывать несуществующий API мы не должны.
   // POST /orders/ тоже не подходит один в один — он создаёт сводку по subtotal/total
-  // без знания о заказчике "в 1 клик", так что тут заведомо остаётся локальная
-  // имитация "спасибо, менеджер свяжется с вами".
+  // без знания о заказчике "в 1 клик", поэтому
+  // форма только проверяет поля и честно сообщает, что заявка не отправлена.
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitted(true);
@@ -72,7 +72,7 @@ export default function BuyOneClickButton({ product, disabled }: BuyOneClickButt
             {submitted ? (
               <div className="py-6 text-center">
                 <p className="text-sm text-gray-700 mb-4">
-                  Спасибо! Ваш заказ принят, наш менеджер свяжется с вами в ближайшее время.
+                  Форма заполнена верно. Это демо-магазин: заявка никуда не отправлена, заказ не создан.
                 </p>
                 <button
                   type="button"

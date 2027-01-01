@@ -65,8 +65,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className={`scrim ${open ? "show" : ""}`} onClick={() => setOpen(false)} />
       <aside className={`sidebar ${collapsed ? "collapsed" : ""} ${open ? "open" : ""}`}>
         <div className="brand">
-          <span className="logo">S</span>
-          <span className="name">Stroyopttorg</span>
+          <span className="logo">B</span>
+          <span className="name">BuildMart</span>
         </div>
         <nav className="nav-group" onClick={() => setOpen(false)}>
           {SECTIONS.map((sec) => {

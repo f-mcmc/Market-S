@@ -1,5 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
+import { useLiveProducts } from "@/hooks/useLiveProducts";
+import type { ResolvedProduct } from "@/lib/resolveProduct";
 import { CURRENCY } from "@/lib/currency";
 import BuyOneClickButton from "@/components/ui/BuyOneClickButton";
 import AddToCartButton from "@/components/ui/AddToCartButton";
@@ -9,21 +12,12 @@ import ProductFavoriteCompareButtons from "@/components/ui/ProductFavoriteCompar
  * Правая колонка страницы товара: артикул, наличие, цена, корзина, быстрая покупка
  * и избранное/сравнение. Общая для всех категорий каталога.
  */
-export default function ProductPurchaseCard({
-  productId,
-  title,
-  articul,
-  price,
-  oldPrice,
-  inStock,
-}: {
-  productId: string;
-  title: string;
-  articul?: string;
-  price: number;
-  oldPrice?: number;
-  inStock: boolean;
-}) {
+export default function ProductPurchaseCard({ product }: { product: ResolvedProduct }) {
+  const initial = useMemo(() => [product], [product]);
+  // Товар, удалённый в демо-админке, показываем как отсутствующий.
+  const live = useLiveProducts(initial)[0] ?? { ...product, inStock: false };
+  const { id: productId, title, article: articul, price, oldPrice, inStock } = live;
+
   return (
     <div className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm lg:col-span-3">
       <div className="mb-3 flex items-center justify-between text-xs text-neutral-400">

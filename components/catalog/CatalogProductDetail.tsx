@@ -1,4 +1,5 @@
-import { ImageOff } from "lucide-react";
+import Image from "next/image";
+import { PRODUCT_PLACEHOLDER_IMAGE } from "@/data/product-images";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import CatalogProductCard from "@/components/catalog/CatalogProductCard";
 import ProductPerks from "@/components/catalog/ProductPerks";
@@ -24,9 +25,8 @@ function attrsToSpecEntries(attrs: Record<string, unknown>): { label: string; va
 }
 
 /**
- * Страница товара для любой категории каталога. У backend-товара нет
- * изображений/галереи (см. types/api.ts) — вместо галереи ImageOff-плейсхолдер, как и
- * в карточке. Характеристики — это attrs_json, рендерится только если непустой.
+ * Страница товара для любой категории каталога. Одно изображение —
+ * как и в карточке (data/product-images.ts). Характеристики — это attrs_json, рендерится только если непустой.
  */
 export default function CatalogProductDetail({
   product,
@@ -54,7 +54,14 @@ export default function CatalogProductDetail({
       <div className="mb-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50">
-            <ImageOff className="h-12 w-12 text-neutral-300" />
+            <Image
+              src={product.image ?? PRODUCT_PLACEHOLDER_IMAGE}
+              alt={product.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-contain p-8"
+            />
           </div>
         </div>
 
@@ -81,14 +88,7 @@ export default function CatalogProductDetail({
           <ProductPerks />
         </div>
 
-        <ProductPurchaseCard
-          productId={product.id}
-          title={product.title}
-          articul={product.article}
-          price={product.price}
-          oldPrice={product.oldPrice}
-          inStock={product.inStock}
-        />
+        <ProductPurchaseCard product={product} />
       </div>
 
       <ProductTabs title={product.title} specs={specEntries} description={product.description ?? undefined} />

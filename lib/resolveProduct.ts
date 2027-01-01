@@ -9,7 +9,7 @@ import { findProductImage } from "@/data/product-images";
  * каталога RTK Query (hooks/useProductsByIds.ts).
  *
  * ВАЖНО: у backend-товара нет полей image/gallery/specs (см. ApiProduct в
- * types/api.ts) — `image` подбирается по названию (data/product-images.ts), а
+ * types/api.ts) — `image` подбирается по slug или названию (data/product-images.ts), а
  * без совпадения равен `null`, и карточка показывает заглушку.
  */
 export interface ResolvedProduct {
@@ -25,6 +25,9 @@ export interface ResolvedProduct {
   description?: string | null;
   categoryId?: number;
   categoryName?: string;
+  brandName?: string;
+  /** Характеристики (attrs_json) — для таблицы сравнения. */
+  attrs: Record<string, unknown>;
   /** У backend-товара нет флага "хит продаж" — остаётся для обратной совместимости с UI. */
   isBestSeller?: boolean;
 }
@@ -41,12 +44,14 @@ export function toResolvedProduct(product: ApiProduct): ResolvedProduct {
     title: product.name,
     price: toNumber(product.price) ?? 0,
     oldPrice: toNumber(product.old_price ?? undefined),
-    image: findProductImage(product.name),
+    image: findProductImage(product),
     article: product.article,
     inStock: product.is_active,
     href: `/products/${product.id}`,
     description: product.description,
     categoryId: product.category?.id,
     categoryName: product.category?.name,
+    brandName: product.brand?.name,
+    attrs: product.attrs_json ?? {},
   };
 }

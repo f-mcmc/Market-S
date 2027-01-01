@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { callFhp, fhpConfig, upstreamMessage, type FhpConfig, type Upstream } from "@/lib/admin/server/fhp";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import { HttpError, assertSameOrigin, json, readJson, wrap } from "@/lib/admin/server/http";
 import type { ApiOrder } from "@/types/api";
 import { ORDER_STATUS, findOrder, setOrderStatus } from "./backend";
@@ -15,6 +16,7 @@ import { verifyOrderSignature } from "./checkout";
 // Заказ создаёт сервер (op=place в lib/shop/server/checkout.ts) — он же подписывает сумму.
 
 function requireConfig(): FhpConfig {
+  if (DEMO_MODE) throw new HttpError(403, "В демо-режиме оплата картой отключена");
   const cfg = fhpConfig();
   if (!cfg) throw new HttpError(503, "Оплата картой временно недоступна: платёжный сервис не настроен");
   return cfg;

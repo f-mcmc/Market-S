@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, HeartCrack } from "lucide-react";
 import ProductCard from "@/components/ui/ProductCard";
 import { useShop } from "@/context/ShopContext";
 import { useFavoriteProducts } from "@/hooks/useFavoriteProducts";
@@ -23,19 +23,13 @@ function CardSkeleton() {
 
 /**
  * Пустое избранное. Текст, картинка и кнопка повторяют оригинал
- * (https://www.stroiopttorg.ru/izbrannoe/, блок `.favourite-empty__inner`),
+ * (исходный макет, блок `.favourite-empty__inner`),
  * но свёрстаны в стиле проекта — как и остальная эта страница.
  */
 function EmptyState() {
   return (
     <div className="mx-auto mt-14 flex max-w-lg flex-col items-center gap-5 text-center sm:mt-20">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="https://www.stroiopttorg.ru/wp-content/uploads/2023/10/favourite4.svg"
-        alt=""
-        aria-hidden="true"
-        className="mx-auto block w-24"
-      />
+      <HeartCrack className="mx-auto size-20 text-neutral-300" strokeWidth={1.2} aria-hidden="true" />
       <p className="text-xl font-medium text-neutral-800">Ваш список желаний пуст</p>
       <p className="text-[15px] leading-relaxed text-neutral-600">
         У вас пока нет товаров в списке желаний.

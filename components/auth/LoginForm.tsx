@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormField } from "./FormField";
+import { DemoHint } from "./DemoHint";
 import { PasswordField } from "./PasswordField";
 import { useLoginMutation } from "@/lib/store/api";
 import { getErrorMessage } from "@/lib/store/api";
@@ -15,7 +16,7 @@ function RegisteredNotice() {
 
   return (
     <div className="rounded-lg border border-dashed border-blue-300 bg-blue-50 p-3 text-sm text-blue-700">
-      Ro&apos;yxatdan o&apos;tish yakunlandi, endi tizimga kiring.
+      Регистрация завершена, теперь войдите.
     </div>
   );
 }
@@ -42,7 +43,7 @@ export function LoginForm({ redirectTo = "/account" }: { redirectTo?: string }) 
       // Токены сохраняет сам эндпоинт login (lib/store/api/authApi.ts).
       const { accessToken } = await login({ email, password }).unwrap();
       if (!accessToken) {
-        setError("Kirish muvaffaqiyatsiz: token topilmadi");
+        setError("Не удалось войти: сервер не выдал токен");
         return;
       }
       router.push(redirectTo);
@@ -56,6 +57,7 @@ export function LoginForm({ redirectTo = "/account" }: { redirectTo?: string }) 
       <Suspense fallback={null}>
         <RegisteredNotice />
       </Suspense>
+      <DemoHint kind="login" />
 
       {error && (
         <div className="rounded-lg border border-dashed border-red-300 bg-red-50 p-3 text-sm text-red-600">

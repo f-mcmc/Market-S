@@ -4,12 +4,12 @@ import { SiteShell } from "@/components/site/SiteShell";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Страница не найдена — Стройоптторг",
+  title: "Страница не найдена — BuildMart",
   description: "Запрашиваемая страница не найдена. Перейдите в каталог или на главную страницу.",
 };
 
 /**
- * Страница 404 — порт блока `.error404` с https://www.stroiopttorg.ru.
+ * Страница 404 — порт блока `.error404` с исходного макета.
  *
  * Next.js показывает её и для несуществующих адресов, и для явных вызовов
  * `notFound()` — они уже есть в проекте (app/products/[id], app/catalog/[...path],
@@ -26,7 +26,7 @@ export default function NotFound() {
           <div className={styles.container}>
             <div className={styles.breadcrumbs}>
               <div className={styles.breadcrumbItem}>
-                <Link href="/">Стройоптторг</Link>
+                <Link href="/">BuildMart</Link>
               </div>
               <div className={styles.breadcrumbItem}>Страница не найдена</div>
             </div>

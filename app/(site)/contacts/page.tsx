@@ -9,9 +9,9 @@ import { serverQuery } from "@/lib/store/server";
 import styles from "./contacts.module.css";
 
 export const metadata: Metadata = {
-  title: "Контакты — Стройоптторг",
+  title: "Контакты — BuildMart",
   description:
-    "Адрес, телефоны отделов, email и график работы ООО «Стройоптторг», а также контакты представительств в Москве, Ставрополе, Краснодаре, Грозном, Ростове-на-Дону и Самаре.",
+    "Контакты демо-магазина BuildMart: адрес, телефоны и часы работы приведены для примера.",
 };
 
 const FALLBACK_TITLE = "Контакты";
@@ -21,7 +21,7 @@ function ContactsBreadcrumbs({ title }: { title: string }) {
   return (
     <div className={styles.breadcrumbs}>
       <div className={styles.breadcrumbItem}>
-        <Link href="/">Стройоптторг</Link>
+        <Link href="/">BuildMart</Link>
       </div>
       <div className={styles.breadcrumbItem}>{title}</div>
     </div>

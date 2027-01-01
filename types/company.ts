@@ -36,7 +36,7 @@ export interface CompanyHistoryFact {
   value: string;
 }
 
-/** Карточка года в блоке «История ООО "Стройоптторг"». */
+/** Карточка года в блоке «История BuildMart». */
 export interface CompanyHistoryEntry {
   id: string;
   year: string;
@@ -58,19 +58,12 @@ export interface CompanyToday {
 }
 
 /** Сертификат: картинка + подпись для alt/лайтбокса. */
-export interface CompanyCertificate {
-  id: string;
-  image: string;
-  alt: string;
-}
-
 /** Отзыв покупателя в слайдере блока «Отзывы». */
 export interface CompanyReview {
   id: string;
   author: string;
   /** Дата в готовом к выводу виде (дд.мм.гггг). */
   date: string;
-  avatar: string;
   /** Оценка 1..5 — определяет число закрашенных звёзд. */
   rating: number;
   text: string;
@@ -112,6 +105,5 @@ export interface CompanyProfile {
   advantages: CompanyAdvantage[];
   history: CompanyHistoryEntry[];
   today: CompanyToday;
-  certificates: CompanyCertificate[];
   reviews: CompanyReviewsBlock;
 }

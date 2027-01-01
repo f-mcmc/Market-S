@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/ui/ProductCard";
 import HorizontalScroller from "@/components/ui/HorizontalScroller";
+import { useLiveProducts } from "@/hooks/useLiveProducts";
 import { ResolvedProduct } from "@/lib/resolveProduct";
 
 interface TabbedProductShelfProps {
@@ -17,9 +18,10 @@ interface TabbedProductShelfProps {
 export default function TabbedProductShelf({
   title,
   subtitle,
-  products,
+  products: serverProducts,
   viewAllHref,
 }: TabbedProductShelfProps) {
+  const products = useLiveProducts(serverProducts);
   const categoryTabs = useMemo(() => {
     const seen = new Set<string>();
     const tabs: string[] = [];

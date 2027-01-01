@@ -5,14 +5,14 @@ import { LoginForm } from "@/components/auth/LoginForm";
 import { RedirectIfLoggedIn } from "@/components/auth/RedirectIfLoggedIn";
 
 export const metadata = {
-  title: "Авторизация — Стройоптторг",
+  title: "Авторизация — BuildMart",
 };
 
 export default function LoginPage() {
   return (
     <div className="mx-auto max-w-[1680px] px-4 py-8 sm:px-6 lg:px-8">
       <RedirectIfLoggedIn />
-      <Breadcrumbs items={[{ label: "Стройоптторг", href: "/" }, { label: "Авторизация" }]} />
+      <Breadcrumbs items={[{ label: "BuildMart", href: "/" }, { label: "Авторизация" }]} />
 
       <h1 className="mb-6 text-3xl font-bold text-neutral-900 sm:text-4xl">Авторизация</h1>
 

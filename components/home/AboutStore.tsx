@@ -10,13 +10,12 @@ export default function AboutStore() {
       <div className="grid overflow-hidden rounded-2xl bg-[#F2F5F9] lg:grid-cols-2">
         <div className="p-6 sm:p-10 lg:p-12">
           <h2 className="text-xl font-bold text-neutral-900 sm:text-2xl">
-            Строительные материалы в интернет-магазине «Стройоптторг»
+            Строительные материалы в интернет-магазине «BuildMart»
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-            Цель и главная задача компании — создать сервис, который не ограничится продажей
-            строительных и отделочных материалов, а будет решать задачи и трудности, с которыми
-            сталкиваются люди во время ремонта.
+            BuildMart — учебный проект. Здесь можно пройти весь путь покупателя: от поиска по каталогу
+            до оформления демо-заказа, а затем увидеть этот заказ в админ-панели.
           </p>
 
           <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
@@ -29,17 +28,15 @@ export default function AboutStore() {
           </div>
 
           <p className="mt-7 text-[13px] leading-relaxed text-neutral-500">
-            Уже второе десятилетие мы готовы воплотить в реальность Вашу мечту о красивом,
-            комфортабельном доме, благоустроенном современном офисе, уютной теплой даче, помочь
-            реализовать любые строительные и дизайнерские фантазии с минимальными затратами времени
-            и денежных средств.
+            Товары, цены и отзывы условные, заказы не выполняются и деньги не списываются. Всё, что вы
+            сделаете в магазине, сохранится только в вашем браузере.
           </p>
 
           <Link
             href="/about"
             className="mt-7 inline-flex items-center gap-2 rounded-md bg-[#132a44] px-6 py-3.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1c3b5e]"
           >
-            Подробнее о компании
+            Подробнее о проекте
             <ChevronRight size={14} strokeWidth={2.5} />
           </Link>
         </div>
@@ -48,7 +45,7 @@ export default function AboutStore() {
         <div className="relative aspect-[1047/566] w-full lg:aspect-auto">
           <Image
             src="/images/about.png"
-            alt="Строительные инструменты в магазине «Стройоптторг»"
+            alt="Строительные инструменты в магазине «BuildMart»"
             fill
             sizes="(max-width: 1024px) 100vw, 640px"
             className="object-cover object-center"

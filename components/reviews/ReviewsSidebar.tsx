@@ -11,16 +11,16 @@ interface PromoBanner {
 
 const banners: PromoBanner[] = [
   {
-    title: "Все для отопления",
-    discount: "до -30%",
-    href: "/products?category=santehnika",
-    image: "https://placehold.co/480x420/d8cec2/8a7f70.png?text=%D0%9E%D1%82%D0%BE%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5",
+    title: "Сантехника",
+    discount: "каталог",
+    href: "/catalog/santehnika",
+    image: "/images/promo/home3.png",
   },
   {
     title: "Лакокрасочные материалы",
-    discount: "до -30%",
-    href: "/products?category=lakokrasochnye-materialy",
-    image: "https://placehold.co/480x420/c9d2dc/7d8794.png?text=%D0%9B%D0%9A%D0%9C",
+    discount: "каталог",
+    href: "/catalog/stroymaterialy/lakokrasochnye-materialy",
+    image: "/images/promo/home4.png",
   },
 ];
 

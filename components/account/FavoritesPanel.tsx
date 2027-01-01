@@ -6,10 +6,7 @@ import { useShop } from "@/context/ShopContext";
 import { useProductsByIds } from "@/hooks/useProductsByIds";
 
 /**
- * Раньше читал захардкоженный `favoriteProductIds` из data/account-data.ts и
- * фильтровал `data/staticProducts.ts` — список был полностью оторван от реального
- * избранного (кнопки "сердечко" на карточках товаров писали в ShopContext, а эта
- * панель их не видела). Теперь берёт то же самое избранное, что и /favorites.
+ * Товары из избранного (localStorage этого браузера).
  */
 export function FavoritesPanel() {
   const { favoriteIds } = useShop();

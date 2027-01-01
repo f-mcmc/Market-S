@@ -38,7 +38,7 @@ function NotConfigured() {
       <h3>{t("Fintechhub ulanmagan")}</h3>
       <p style={{ margin: "8px 0" }}>
         {mode === "demo"
-          ? t("Panel demo rejimida. Serverda ADMIN_USERS va ADMIN_SESSION_SECRET o'rnatilgach, haqiqiy login va Fintechhub API yoqiladi.")
+          ? t("Demo rejimda to'lovlar o'chirilgan: bu bo'lim ishlashi uchun to'lov xizmati (Fintechhub) kalitlari va server akkauntlari (ADMIN_USERS) kerak.")
           : !user?.server
             ? t("Fintechhub API faqat serverdagi akkaunt (ADMIN_USERS) bilan kirganda ishlaydi.")
             : t("Serverda FHP_API_URL, FHP_MERCHANT_USER_ID, FHP_MERCHANT_SECRET_KEY va FHP_SERVICE_ID o'rnatilmagan.")}

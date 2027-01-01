@@ -50,7 +50,7 @@ export function ChangePasswordForm() {
     if (!isValid) return;
 
     if (windowState !== "open") {
-      setError("You can open change request first");
+      setError("Сначала нужно открыть окно смены пароля. Обновите страницу.");
       return;
     }
 

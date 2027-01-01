@@ -7,7 +7,7 @@ import { serverQuery } from "@/lib/store/server";
 import styles from "./catalog.module.css";
 
 export const metadata: Metadata = {
-  title: "Каталог товаров — интернет-магазин «Стройоптторг»",
+  title: "Каталог товаров — интернет-магазин «BuildMart»",
   description: "Каталог строительных материалов, инструмента и товаров для дома, сада и огорода.",
 };
 

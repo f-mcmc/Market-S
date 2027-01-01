@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Theme = "light" | "dark";
-export const THEME_KEY = "stroy_admin_theme";
+export const THEME_KEY = "buildmart_admin_theme";
 
 /**
  * <html data-theme> ni gidratsiyadan oldin qo'yadigan inline skript (admin layout'da) —

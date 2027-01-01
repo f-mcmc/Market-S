@@ -4,8 +4,8 @@ import { SearchResults } from "@/components/search/SearchResults";
 import { styles } from "@/styles/index.styles";
 
 export const metadata: Metadata = {
-  title: "Поиск товаров — Стройоптторг",
-  description: "Поиск по каталогу «Стройоптторг»: инструмент, стройматериалы, сантехника, электрика и садовая техника.",
+  title: "Поиск товаров — BuildMart",
+  description: "Поиск по каталогу «BuildMart»: инструмент, стройматериалы, сантехника, электрика и садовая техника.",
 };
 
 interface SearchPageProps {
@@ -22,7 +22,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <div className={`${styles.container} py-8`}>
       <Breadcrumbs
         items={[
-          { label: "Стройоптторг", href: "/" },
+          { label: "BuildMart", href: "/" },
           { label: query ? `Поиск: «${query}»` : "Поиск" },
         ]}
       />

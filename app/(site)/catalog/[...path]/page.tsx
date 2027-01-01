@@ -78,8 +78,8 @@ export async function generateMetadata({ params }: CatalogPathPageProps): Promis
 
   if (match && match.matchedSegments === path.length) {
     return {
-      title: `${match.node.name}: купить в интернет-магазине «Стройоптторг»`,
-      description: `Каталог товаров «${match.node.name}» — большой выбор, доставка по всей России.`,
+      title: `${match.node.name}: купить в интернет-магазине «BuildMart»`,
+      description: `Каталог товаров «${match.node.name}» — большой выбор, доставка по Узбекистану.`,
     };
   }
 
@@ -91,10 +91,10 @@ export async function generateMetadata({ params }: CatalogPathPageProps): Promis
     );
     if (found) {
       return {
-        title: `${found.name}: купить в интернет-магазине «Стройоптторг»`,
+        title: `${found.name}: купить в интернет-магазине «BuildMart»`,
         description:
           found.description ??
-          `${found.name} — купить в разделе «${match.node.name}» интернет-магазина «Стройоптторг».`,
+          `${found.name} — купить в разделе «${match.node.name}» интернет-магазина «BuildMart».`,
       };
     }
   }
@@ -150,7 +150,7 @@ export default async function CatalogPathPage({ params }: CatalogPathPageProps) 
                   Товары раздела «{node.name}»
                 </h2>
               </div>
-              <CategoryProductGrid key={basePath} products={products} title={node.name} showTitle={false} />
+              <CategoryProductGrid key={basePath} products={products} categoryIds={descendantIds} title={node.name} showTitle={false} />
             </div>
           ) : node.children.length === 0 ? (
             <p className="mt-10 text-sm text-neutral-500">В этом разделе пока нет товаров.</p>

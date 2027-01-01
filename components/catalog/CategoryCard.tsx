@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ImageOff } from "lucide-react";
+import Image from "next/image";
+import { findCategoryImage } from "@/data/product-images";
 import { CategoryTreeNode } from "@/lib/catalog/categoryTree";
 import styles from "@/app/(site)/catalog/catalog.module.css";
 
 const VISIBLE_BY_DEFAULT = 4;
 
-/** Иконка-стрелка перед ссылкой подкатегории — та же, что и на эталонном сайте. */
+/** Иконка-стрелка перед ссылкой подкатегории. */
 function ChevronBullet() {
   return (
     <svg
@@ -26,9 +27,8 @@ function ChevronBullet() {
 
 /**
  * Карточка узла верхнего уровня каталога (используется только на /catalog): картинка,
- * заголовок-ссылка и превью первых подпунктов. Backend не отдаёт изображений категорий
- * (см. types/api.ts — у ApiCategory их нет), поэтому вместо картинки — тот же
- * ImageOff-плейсхолдер, что и у карточки товара без фото.
+ * заголовок-ссылка и превью первых подпунктов. Backend не отдаёт
+ * изображений категорий, они подбираются по slug (data/product-images.ts).
  */
 export default function CategoryCard({ node, basePath }: { node: CategoryTreeNode; basePath: string }) {
   const href = `${basePath}/${node.slug}`;
@@ -37,9 +37,7 @@ export default function CategoryCard({ node, basePath }: { node: CategoryTreeNod
   return (
     <div className={styles.card}>
       <Link href={href} className={styles.cardImageLink}>
-        <div className="flex h-32 w-full items-center justify-center text-neutral-300">
-          <ImageOff className="h-10 w-10" />
-        </div>
+        <Image src={findCategoryImage(node.slug)} alt="" width={128} height={128} className="h-32 w-full object-contain" />
       </Link>
 
       <Link href={href} className={styles.cardTitle}>

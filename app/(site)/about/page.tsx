@@ -9,9 +9,9 @@ import { serverQuery } from "@/lib/store/server";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "О компании — Стройоптторг",
+  title: "О магазине — BuildMart",
   description:
-    "«Стройоптторг» — крупнейшая оптово-розничная компания по продаже строительных и отделочных материалов. История компании, сертификаты и отзывы покупателей.",
+    "BuildMart — демонстрационный интернет-магазин строительных материалов: что в нём есть и как он устроен.",
 };
 
 export default async function AboutPage() {
@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <div className={styles.fluidRoot}>
         <div className={styles.container}>
           <div className={styles.breadcrumbs}>
-            <div className={styles.breadcrumbItem}>Стройоптторг</div>
+            <div className={styles.breadcrumbItem}>BuildMart</div>
             <div className={styles.breadcrumbItem}>О компании</div>
           </div>
           <h1 className={`${styles.text48} ${styles.bold} ${styles.black2}`}>О компании</h1>
@@ -55,7 +55,6 @@ export default async function AboutPage() {
         today={profile.today}
       />
       <AboutShowcase
-        certificates={profile.certificates}
         reviews={profile.reviews}
         news={news}
         newsError={newsError}

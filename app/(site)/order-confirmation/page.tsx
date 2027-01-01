@@ -76,7 +76,7 @@ export default function OrderConfirmationPage() {
             <CheckCircle2 size={18} />
             {order.paid
               ? `Спасибо! Заказ оформлен и оплачен${order.paymentId ? ` (платёж №${order.paymentId})` : ""}.`
-              : "Спасибо! Ваш заказ успешно оформлен. Менеджер свяжется с вами для подтверждения."}
+              : "Спасибо! Демо-заказ оформлен — он уже виден в личном кабинете и в админ-панели. Доставлять его никто не будет."}
           </div>
 
           <div className="grid grid-cols-2 gap-4 rounded-lg border border-neutral-200 p-5 text-sm sm:grid-cols-4">

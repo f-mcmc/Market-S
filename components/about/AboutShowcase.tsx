@@ -1,15 +1,13 @@
+import Link from "next/link";
 import styles from "@/app/(site)/about/about.module.css";
-import { CertificatesSlider } from "@/components/about/CertificatesSlider";
 import { NewsSlider } from "@/components/about/NewsSlider";
 import { ReviewsSlider } from "@/components/about/ReviewsSlider";
 import type {
-  CompanyCertificate,
   CompanyNewsItem,
   CompanyReviewsBlock,
 } from "@/types/company";
 
 interface AboutShowcaseProps {
-  certificates: CompanyCertificate[];
   reviews: CompanyReviewsBlock;
   news: CompanyNewsItem[];
   /** Текст ошибки блока новостей — новости грузятся отдельно от остального контента. */
@@ -18,26 +16,17 @@ interface AboutShowcaseProps {
 
 /**
  * Нижняя часть страницы. В оригинале это одна секция `.news _section _last`,
- * внутри которой подряд идут три блока: сертификаты, отзывы и новости.
+ * внутри которой подряд идут блоки: отзывы и новости.
  */
-export function AboutShowcase({ certificates, reviews, news, newsError }: AboutShowcaseProps) {
+export function AboutShowcase({ reviews, news, newsError }: AboutShowcaseProps) {
   const { summary, items } = reviews;
 
   return (
     <section className={styles.news}>
       <div className={styles.container}>
         <div className={styles.newsInner}>
-          <div className={styles.newsTop}>
-            <h6 className={`${styles.text33} ${styles.bold} ${styles.black2}`}>Сертификаты</h6>
-          </div>
-          {certificates.length === 0 ? (
-            <p className={styles.stateBox}>Сертификаты пока не загружены.</p>
-          ) : (
-            <CertificatesSlider items={certificates} />
-          )}
-
-          <div className={`${styles.newsTop} ${styles.newsTopSpaced}`}>
-            <h6 className={`${styles.text33} ${styles.bold} ${styles.black2}`}>Отзывы</h6>
+          <div className={`${styles.newsTop}`}>
+            <h6 className={`${styles.text33} ${styles.bold} ${styles.black2}`}>Отзывы (демо)</h6>
           </div>
 
           <div className={styles.ratingInfo}>
@@ -50,14 +39,12 @@ export function AboutShowcase({ certificates, reviews, news, newsError }: AboutS
                   ))}
                 </ul>
               </div>
-              <a
+              <Link
                 className={styles.ratingLink}
-                target="_blank"
-                rel="noreferrer"
                 href={summary.reviewsUrl}
               >
                 {summary.countLabel}
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -69,24 +56,20 @@ export function AboutShowcase({ certificates, reviews, news, newsError }: AboutS
 
           <div className={styles.badgeLinks}>
             <div>
-              <a
+              <Link
                 className={styles.moreReviewsLink}
-                target="_blank"
-                rel="noreferrer"
                 href={summary.reviewsUrl}
               >
-                Больше отзывов на Яндекс Картах
-              </a>
+                Все отзывы
+              </Link>
             </div>
             <div>
-              <a
+              <Link
                 className={styles.btnBlue}
-                target="_blank"
-                rel="noreferrer"
                 href={summary.addReviewUrl}
               >
                 Оставить отзыв
-              </a>
+              </Link>
             </div>
           </div>
 

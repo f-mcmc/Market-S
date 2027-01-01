@@ -118,10 +118,12 @@ export function OrderSummarySidebar({
             submitted && !consent ? "border-red-400 ring-1 ring-red-400" : ""
           }`}
         />
-        Согласен с обработкой персональных данных в соответствии с{" "}
-        <Link href="/privacy-policy" className="text-blue-600 hover:underline">
-          политикой конфиденциальности
-        </Link>
+        <span>
+          Согласен с обработкой персональных данных в соответствии с{" "}
+          <Link href="/privacy-policy" className="text-blue-600 hover:underline">
+            политикой конфиденциальности
+          </Link>
+        </span>
       </label>
 
       <button

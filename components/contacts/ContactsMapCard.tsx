@@ -82,13 +82,8 @@ export function ContactsMapCard({ map, card }: { map: ContactsMap; card: Contact
             </div>
           </ContactItem>
 
-          {/*
-            В оригинале кнопка открывает модальное окно «Заказать звонок», которого
-            в этом проекте пока нет. Чтобы поведение было честным и доступным, ведём
-            на тот же номер, что и в карточке.
-          */}
           <a
-            href={`tel:${phone.tel}`}
+            href="#consult"
             className={`${styles.btnBlue} ${styles.contactsCardBtn}`}
           >
             <span>{card.callButtonLabel}</span>

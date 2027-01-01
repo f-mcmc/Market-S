@@ -1,4 +1,4 @@
-# Stroyopttorg — sayt va admin panel
+# BuildMart — sayt va admin panel
 
 Bitta Next.js loyiha: do'kon sayti (`/`) va admin panel (`/admin`).
 
@@ -8,7 +8,21 @@ npm run dev     # http://localhost:3000 va http://localhost:3000/admin
 npm run build
 ```
 
-Sozlash: `.env.example` dan `.env.local` yarating (izohlar faylning o'zida).
+**BuildMart — o'ylab topilgan do'kon.** Bu o'quv/portfolio loyihasi: kontaktlar, narxlar va sharhlar shartli.
+Sahifalar joylashuvi mavjud qurilish mollari do'konlaridan o'rganib yasalgan, matnlar va logotip o'ziniki.
+
+## Demo rejim (backend kerak emas)
+
+`NEXT_PUBLIC_API_URL` bo'sh bo'lsa sayt demo rejimda ishlaydi (`lib/demo/`):
+
+- katalog — `lib/demo/seed.ts` (47 mahsulot), rasmlari `public/images/demo/`;
+- savat, buyurtmalar va admin o'zgarishlari — shu brauzerning localStorage'ida, boshqalar ko'rmaydi;
+- kirish — istalgan email va parol (parol saqlanmaydi), tasdiqlash kodi formada ko'rsatiladi;
+- `/admin` — parolsiz, rol tanlab kirish; "Demoni tiklash" tugmasi hammasini qaytaradi;
+- karta bilan to'lov o'chiq (server ham rad etadi).
+
+Haqiqiy backend uchun `.env.example` dan `.env.local` yarating va `NEXT_PUBLIC_API_URL` ni yozing.
+Katalogni backendga yuklash: `node scripts/seed-backend.ts`.
 
 ## Tuzilma
 
@@ -30,7 +44,7 @@ Sayt va admin turli root stillarga ega (admin.css ↔ globals.css), shuning uchu
 
 ## API
 
-- **Do'kon backendi** (`NEXT_PUBLIC_API_URL`, standart `http://localhost:8000/api`): mahsulotlar, kategoriyalar,
+- **Do'kon backendi** (`NEXT_PUBLIC_API_URL`; bo'sh bo'lsa demo rejim): mahsulotlar, kategoriyalar,
   brendlar, savat, buyurtmalar. Endpoint'lar `lib/store/api/*Api.ts` da. Admin ham shularni ishlatadi:
   mahsulot, kategoriya va brend CRUD, buyurtmalar ro'yxati va statusni o'zgartirish (`PATCH /orders/:id/`).
 - **Fintechhub-payment** ([hujjat](https://fhp-docs.example.com)): Merchant API har so'rovda
@@ -58,8 +72,7 @@ Sayt va admin turli root stillarga ega (admin.css ↔ globals.css), shuning uchu
 
 - **Server akkauntlari**: `ADMIN_USERS="login:parol:ROL,…"` + `ADMIN_SESSION_SECRET` (kamida 32 belgi).
   Sessiya HttpOnly imzolangan cookie'da (12 soat). Fintechhub faqat shu akkauntlar bilan ishlaydi.
-- **Demo rejim**: server sozlanmagan va faqat `next dev` da ishlaydi (`NEXT_PUBLIC_ADMIN_DEMO_*`).
-  Productionda o'chiq.
+- **Demo rejim** (backend ham, server akkauntlari ham sozlanmagan): login sahifasida rol tanlanadi, parol kerak emas.
 - **Xodimlar** (ro'yxatdan o'tish va Super admin tasdig'i) hozircha brauzer localStorage'ida (mock),
   chunki backendda xodimlar uchun endpoint yo'q.
 

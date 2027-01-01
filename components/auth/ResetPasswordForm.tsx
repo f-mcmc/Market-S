@@ -5,6 +5,7 @@ import { Info } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormField } from "./FormField";
+import { DemoHint } from "./DemoHint";
 import { PasswordField } from "./PasswordField";
 import {
   useSendForgetPasswordOtpMutation,
@@ -123,6 +124,7 @@ export function ResetPasswordForm() {
           <strong className="font-semibold text-neutral-900">{email}</strong>.
         </p>
       )}
+      {step === "code" && <DemoHint kind="code" />}
       {step === "password" && (
         <p className="text-center text-sm leading-relaxed text-neutral-600">
           Придумайте новый пароль для входа.

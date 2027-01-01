@@ -1,6 +1,6 @@
 import { Review } from "@/types/review";
 
-const STORAGE_KEY = "stroiopttorg:reviews";
+const STORAGE_KEY = "buildmart:reviews";
 
 /** Событие, по которому список отзывов перечитывает хранилище. */
 export const REVIEWS_UPDATED_EVENT = "reviews:updated";

@@ -6,6 +6,7 @@ import CatalogToolbar from "./CatalogToolbar";
 import CatalogPagination from "./CatalogPagination";
 import CatalogEmptyState from "./CatalogEmptyState";
 import CatalogProductCard from "./CatalogProductCard";
+import { useLiveProducts } from "@/hooks/useLiveProducts";
 import { ResolvedProduct } from "@/lib/resolveProduct";
 import {
   DEFAULT_PER_PAGE,
@@ -17,20 +18,23 @@ import {
 } from "@/lib/catalog/list-controls";
 
 /**
- * Сетка товаров категории: сортировка, пагинация и фильтр по цене — единственный
- * фильтр, который можно построить на реальных данных backend (нет ни filterFields,
- * ни brand-фильтра — см. types/api.ts, attrs_json произвольный и не типизирован).
+ * Сетка товаров категории: сортировка, пагинация и фильтры по цене и бренду.
+ * Серверных фильтров у backend нет, поэтому всё считается по загруженному списку.
  */
 export default function CategoryProductGrid({
-  products,
+  products: serverProducts,
+  categoryIds,
   title,
   showTitle = true,
 }: {
   products: ResolvedProduct[];
+  /** Раздел и его подразделы — чтобы в демо-режиме показать товары, созданные в админке. */
+  categoryIds?: number[];
   title: string;
   /** false — заголовок рисует вызывающая страница (иначе на разделе с подкатегориями было бы два h1). */
   showTitle?: boolean;
 }) {
+  const products = useLiveProducts(serverProducts, categoryIds);
   const [sort, setSort] = useState<SortValue>(DEFAULT_SORT);
   const [perPage, setPerPage] = useState<PerPageValue>(DEFAULT_PER_PAGE);
   const [page, setPage] = useState(1);
@@ -42,7 +46,24 @@ export default function CategoryProductGrid({
     }),
     [products]
   );
-  const [price, setPrice] = useState<PriceRange>(priceBounds);
+  // null — фильтр не тронут: границы могут измениться вместе со списком товаров.
+  const [customPrice, setPrice] = useState<PriceRange | null>(null);
+  const price = customPrice ?? priceBounds;
+
+  const brandOptions = useMemo(
+    () => [...new Set(products.flatMap((p) => p.brandName ?? []))].sort((a, b) => a.localeCompare(b, "ru")),
+    [products]
+  );
+  const [brands, setBrands] = useState<Set<string>>(new Set());
+
+  const toggleBrand = (brand: string) => {
+    setBrands((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(brand)) next.add(brand);
+      return next;
+    });
+    setPage(1);
+  };
 
   const resetToFirstPage = () => setPage(1);
 
@@ -52,18 +73,25 @@ export default function CategoryProductGrid({
   };
 
   const resetFilters = () => {
-    setPrice(priceBounds);
+    setPrice(null);
+    setBrands(new Set());
     setSort(DEFAULT_SORT);
     setPerPage(DEFAULT_PER_PAGE);
     setPage(1);
   };
 
   const isPriceActive = price.min !== priceBounds.min || price.max !== priceBounds.max;
-  const activeFilterCount = isPriceActive ? 1 : 0;
+  const activeFilterCount = (isPriceActive ? 1 : 0) + brands.size;
 
   const filteredProducts = useMemo(
-    () => products.filter((product) => product.price >= price.min && product.price <= price.max),
-    [products, price]
+    () =>
+      products.filter(
+        (product) =>
+          product.price >= price.min &&
+          product.price <= price.max &&
+          (brands.size === 0 || (product.brandName != null && brands.has(product.brandName)))
+      ),
+    [products, price.min, price.max, brands]
   );
 
   const sortedProducts = useMemo(() => sortProducts(filteredProducts, sort), [filteredProducts, sort]);
@@ -94,7 +122,9 @@ export default function CategoryProductGrid({
           priceBounds={priceBounds}
           price={price}
           onPriceChange={handlePriceChange}
-          categories={[]}
+          categories={[
+            { id: "brand", title: "Бренд", options: brandOptions, selected: brands, onToggle: toggleBrand, initialVisible: 8 },
+          ]}
           activeFilterCount={activeFilterCount}
           onReset={resetFilters}
         />

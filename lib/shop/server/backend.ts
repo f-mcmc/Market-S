@@ -1,10 +1,11 @@
 import "server-only";
 import { HttpError } from "@/lib/admin/server/http";
+import { seedProducts } from "@/lib/demo/catalog";
+import { BACKEND_URL, DEMO_MODE } from "@/lib/demo/mode";
 import type { ApiOrder, ApiProduct, ListResponse } from "@/types/api";
 
 // Серверные запросы к backend магазина (без браузера и без rewrite /backend-api).
-
-const BACKEND_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(/\/+$/, "");
+// В демо-режиме товары берутся из lib/demo, а заказ сохраняет браузер (см. checkout/page.tsx).
 
 export async function backend(path: string, init?: RequestInit): Promise<Response> {
   try {
@@ -33,14 +34,15 @@ async function listAll<T>(path: string): Promise<T[]> {
   return items;
 }
 
-export const listOrders = () => listAll<ApiOrder>("/orders/");
-export const listProducts = () => listAll<ApiProduct>("/products/");
+export const listOrders = async () => (DEMO_MODE ? [] : listAll<ApiOrder>("/orders/"));
+export const listProducts = async () => (DEMO_MODE ? seedProducts() : listAll<ApiProduct>("/products/"));
 
 export async function findOrder(number: string): Promise<ApiOrder | null> {
   return (await listOrders()).find((o) => String(o.number) === number) ?? null;
 }
 
 export async function setOrderStatus(id: number, status: string): Promise<void> {
+  if (DEMO_MODE) return;
   const res = await backend(`/orders/${id}/`, { method: "PATCH", body: JSON.stringify({ status }) });
   if (!res.ok) console.error(`[shop] failed to set order ${id} status=${status}: HTTP ${res.status}`);
 }
@@ -51,7 +53,8 @@ export async function createBackendOrder(input: {
   total: number;
   status: string;
   user?: number;
-}): Promise<ApiOrder> {
+}): Promise<void> {
+  if (DEMO_MODE) return;
   const res = await backend("/orders/", {
     method: "POST",
     body: JSON.stringify({
@@ -66,7 +69,6 @@ export async function createBackendOrder(input: {
     const text = await res.text().catch(() => "");
     throw new HttpError(res.status === 400 ? 400 : 502, `Не удалось создать заказ (HTTP ${res.status}) ${text.slice(0, 200)}`);
   }
-  return (await res.json()) as ApiOrder;
 }
 
 export const ORDER_STATUS = {

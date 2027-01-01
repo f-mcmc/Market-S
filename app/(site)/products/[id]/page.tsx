@@ -1,15 +1,15 @@
-import { CURRENCY } from "@/lib/currency";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ImageOff } from "lucide-react";
+import Image from "next/image";
+import { DemoProductPage } from "@/components/products/DemoProductPage";
+import ProductPurchaseCard from "@/components/catalog/ProductPurchaseCard";
+import { PRODUCT_PLACEHOLDER_IMAGE } from "@/data/product-images";
+import { DEMO_MODE } from "@/lib/demo/mode";
 import { catalogApi, getErrorMessage, getErrorStatus } from "@/lib/store/api";
 import { serverQuery } from "@/lib/store/server";
 import { toResolvedProduct } from "@/lib/resolveProduct";
 import ProductCard from "@/components/ui/ProductCard";
 import ProductTabs from "@/components/ui/ProductTabs";
-import BuyOneClickButton from "@/components/ui/BuyOneClickButton";
-import ProductFavoriteCompareButtons from "@/components/ui/ProductFavoriteCompareButtons";
-import AddToCartButton from "@/components/ui/AddToCartButton";
 import { styles } from "@/styles/index.styles";
 
 interface ProductDetailProps {
@@ -23,6 +23,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
   const { data: apiProduct, error } = await serverQuery(catalogApi.endpoints.getProduct.initiate(numericId));
   if (!apiProduct) {
+    if (DEMO_MODE) return <DemoProductPage id={numericId} />;
     if (getErrorStatus(error) === 404) notFound();
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
@@ -67,10 +68,17 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
 
-        {/* Фото — у backend-товара нет изображений (см. types/api.ts), поэтому заглушка */}
+        {/* Фото */}
         <div className="lg:col-span-5">
           <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
-            <ImageOff className="h-12 w-12 text-gray-300" />
+            <Image
+              src={product.image ?? PRODUCT_PLACEHOLDER_IMAGE}
+              alt={product.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-contain p-8"
+            />
           </div>
         </div>
 
@@ -114,35 +122,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         </div>
 
         {/* Коммерческий блок */}
-        <div className="lg:col-span-3 bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-          <div className="flex justify-between items-center text-xs text-gray-400 mb-3">
-            <span>Артикул: {product.article || "—"}</span>
-            <span className={`${product.inStock ? "text-green-600" : "text-red-500"} font-medium flex items-center gap-1`}>
-              {product.inStock ? "✓ В наличии" : "Нет в наличии"}
-            </span>
-          </div>
-
-          <div className="mb-5">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-gray-900">
-                {product.price.toLocaleString("ru-RU")} {CURRENCY}
-              </span>
-              {product.oldPrice != null && product.oldPrice > product.price && (
-                <span className="text-sm text-gray-400 line-through">
-                  {product.oldPrice.toLocaleString("ru-RU")} {CURRENCY}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <AddToCartButton productId={product.id} inStock={product.inStock} />
-
-            <BuyOneClickButton product={product} disabled={!product.inStock} />
-          </div>
-
-          <ProductFavoriteCompareButtons productId={product.id} />
-        </div>
+        <ProductPurchaseCard product={product} />
 
       </div>
 

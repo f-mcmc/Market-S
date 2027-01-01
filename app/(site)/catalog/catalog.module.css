@@ -1,6 +1,6 @@
 /*
- * Scoped clone of the fluid type scale used on https://www.stroiopttorg.ru/catalog/
- * (theme Astra95, rule `.m-page { font-size: calc(16px) }` stepping down via vw at
+ * Scoped clone of the fluid type scale used on исходном макете
+ * (rule `.m-page { font-size: calc(16px) }` stepping down via vw at
  * 1700 / 992 / 576px breakpoints). Scoped to .fluidRoot so it never touches the
  * shared Tailwind scale used by the navbar/footer/rest of the app.
  */
@@ -13,7 +13,8 @@
 }
 
 .pageTitle {
-  font-size: 3em;
+  font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  overflow-wrap: anywhere;
   line-height: 1.12;
   font-weight: 700;
   color: #000;

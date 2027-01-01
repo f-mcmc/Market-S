@@ -2,10 +2,10 @@
 
 import { Suspense, useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, Gift, User, BarChart3, Heart, ShoppingCart, Menu, X } from "lucide-react";
-import Logo1 from "@/src/svg/logo1.svg";
+import { BrandLogo } from "@/components/site/BrandLogo";
+import { BRAND } from "@/lib/brand";
 import { styles } from "@/styles/index.styles";
 import { useShop } from "@/context/ShopContext";
 import { useIsLoggedIn } from "@/hooks/useIsLoggedIn";
@@ -27,18 +27,7 @@ const topLinks = [
 function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center">
-      <Image
-        src={Logo1}
-        alt="СТРОЙОПТТОРГ"
-        // Собственный размер SVG — 215×54. Раньше его вписывали в 166×34 через
-        // object-contain, и картинка сжималась с пустыми полями по бокам. Теперь
-        // ширина задаётся классом, высота — по пропорциям; на широких экранах
-        // логотип крупнее, как в эталоне.
-        width={215}
-        height={54}
-        className="h-auto w-[132px] object-contain lg:w-[166px] 2xl:w-[214px]"
-        priority
-      />
+      <BrandLogo />
     </Link>
   );
 }
@@ -222,9 +211,9 @@ function CountBadge({ count }: { count: number }) {
 
 function OrderCallButton() {
   return (
-    <button className="whitespace-nowrap rounded border border-transparent bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100">
-      ЗАКАЗАТЬ ЗВОНОК
-    </button>
+    <Link href="/contacts#consult" className="whitespace-nowrap rounded border border-transparent bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100">
+      НАПИСАТЬ НАМ
+    </Link>
   );
 }
 
@@ -250,8 +239,8 @@ export default function Header() {
           >
             <Menu size={22} />
           </button>
-          <a href="tel:88004440065" className="whitespace-nowrap text-sm font-semibold">
-            8 800 444 00 65
+          <a href={`tel:${BRAND.phone.tel}`} className="whitespace-nowrap text-sm font-semibold">
+            {BRAND.phone.label}
           </a>
           <OrderCallButton />
         </div>
@@ -283,9 +272,9 @@ export default function Header() {
           links={topLinks}
           footer={
             <div className="flex flex-col items-start gap-3">
-              <span className="text-xs text-neutral-500">Ежедневно, с 8:00 до 18:00</span>
-              <a href="tel:88004440065" className="text-lg font-bold text-neutral-900">
-                8 800 444 00 65
+              <span className="text-xs text-neutral-500">{BRAND.hours}</span>
+              <a href={`tel:${BRAND.phone.tel}`} className="text-lg font-bold text-neutral-900">
+                {BRAND.phone.label}
               </a>
               <OrderCallButton />
             </div>
@@ -319,10 +308,10 @@ export default function Header() {
 
             <div className="flex shrink-0 items-center gap-5 2xl:gap-6">
               <span className="hidden whitespace-nowrap text-neutral-500 xl:inline">
-                Ежедневно, с 8:00 до 18:00
+                {BRAND.hours}
               </span>
-              <a href="tel:88004440065" className="whitespace-nowrap text-sm font-bold text-neutral-900 2xl:text-base">
-                8 800 444 00 65
+              <a href={`tel:${BRAND.phone.tel}`} className="whitespace-nowrap text-sm font-bold text-neutral-900 2xl:text-base">
+                {BRAND.phone.label}
               </a>
               <OrderCallButton />
             </div>
@@ -335,7 +324,7 @@ export default function Header() {
           <div className={`${styles.container} flex items-center justify-between gap-4 lg:gap-6 2xl:gap-[38px]`}>
             <Logo />
             <CatalogButton className={CONTROL_HEIGHT} open={catalog.open} onToggle={catalog.toggle} />
-            <SearchBar placeholder="Найти среди 50000 товаров. Например: Дрель Bosch" />
+            <SearchBar placeholder="Поиск по каталогу. Например: дрель Bosch" />
 
             <div className="flex shrink-0 items-center gap-4 text-xs font-medium text-neutral-700 lg:gap-6 2xl:gap-[27px] 2xl:text-sm">
               <Link href="/stocks" aria-label="Все акции" className="flex flex-col items-center gap-1 hover:text-blue-600 2xl:gap-1.5">
